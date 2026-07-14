@@ -1,0 +1,1827 @@
+\documentclass[12pt,a4paper]{report}
+
+% =================== PACKAGES ===================
+
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{setspace}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{eurosym}
+\usepackage{epigraph}
+\usepackage{fontawesome5}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{pifont}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usetikzlibrary{shapes.geometric, arrows.meta, shadows}
+%definition du style infobox 
+\tcbset{
+	infobox/.style={
+		colback=blue!3!white,
+		colframe=blue!50!black,
+		fonttitle=\bfseries,
+		title=#1,
+		breakable,
+		enhanced	
+	},
+	warnbox/.style={
+		colback=blue!3!white,
+		colframe=blue!50!black,
+		fonttitle=\bfseries,
+		title=#1,
+		breakable,
+		enhanced
+	}
+}
+\usepackage{listings}
+\usepackage{listingsutf8}
+\lstdefinestyle{bashstyle}{
+	language=bash,
+	basicstyle=\ttfamily\small,
+	backgroundcolor=\color{gray!10},
+	frame=single,
+	rulecolor=\color{gray!10},
+	breaklines=true,
+	showstringspaces=false,
+	commentstyle=\color{green!50!black},
+	keywordstyle=\color{blue},
+	inputencoding=utf8,
+	extendedchars=true
+}
+\lstdefinestyle{configstyle}{
+	basicstyle=\ttfamily\small,
+	backgroundcolor=\color{gray!10},
+	frame=single,
+	rulecolor=\color{gray!50},
+	breaklines=true,
+	showstringspaces=false,
+	numbers=left,
+	numberstyle=\tiny\color{gray},
+	inputencoding=utf8,
+	extendedchars=true
+}
+
+\tcbset{
+	alertbox/.style={
+		colback=red!5!white,
+		colframe=red!70!black,
+		fonttitle=\bfseries,
+		title=#1,
+		breakable,
+		enhanced
+	}
+}
+\tcbset{
+ successbox/.style={
+	colback=SuccessGreen!8, colframe=SuccessGreen,
+	fonttitle=\bfseries, title=#1,
+	breakable, arc=3pt
+}
+}
+
+
+% =================== GEOMETRY ===================
+\geometry{
+	a4paper,
+	left=2.5cm,
+	right=2.5cm,
+	top=1.5cm,
+	bottom=1.4cm
+}
+
+% =================== COULEURS ===================
+\definecolor{bleupfe}{RGB}{30, 95, 165}
+\definecolor{BMNBlue}{RGB}{30, 95, 165}
+\definecolor{grispfe}{RGB}{90, 90, 90}
+\definecolor{vertpfe}{RGB}{40, 130, 80}
+\definecolor{rougepfe}{RGB}{180, 40, 40}
+\definecolor{codebg}{RGB}{245, 245, 245}
+\definecolor{MidGray}{RGB}{128,128,128}
+\definecolor{LightGray}{RGB}{211,211,211}
+\definecolor{AlertRed}{RGB}{220,50,50}
+\definecolor{BMNLightBlue}{RGB}{20,50,50}
+\definecolor{SuccessGreen}{RGB}{34,139,34}
+
+% =================== HYPERREF ===================
+\hypersetup{
+	colorlinks=true,
+	linkcolor=bleupfe,
+	filecolor=bleupfe,
+	urlcolor=bleupfe,
+	citecolor=bleupfe,
+	pdftitle={Rapport PFE - Monitoring Réseau IDS/IPS},
+	pdfauthor={Mohamed Salem Abdel Wedoud}
+}
+
+% =================== EN-TÊTE / PIED DE PAGE ===================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{ Monitoring réseau (IDS/IPS) - BNM}}
+\fancyhead[R]{\small FST/2025-2026}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\usepackage{etoolbox}
+\patchcmd{\chapter}{\thispagestyle{plain}}{\thispagestyle{fancy}}{}{}
+\AtBeginDocument{\pagestyle{fancy}}
+
+% =================== TITRES DE CHAPITRE ===================
+\titleformat{\chapter}[display]
+{\normalfont\huge\bfseries\color{bleupfe}}
+{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{0pt}{0pt}
+\titlespacing*{\section}{0pt}{0pt}{0pt}
+\titlespacing*{\subsection}{0pt}{0pt}{0pt}
+
+\titleformat{\section}
+{\normalfont\Large\bfseries\color{bleupfe}}
+{\thesection}{1em}{}
+
+\titleformat{\subsection}
+{\normalfont\large\bfseries\color{bleupfe}}
+{\thesubsection}{1em}{}
+
+\titleformat{\subsubsection}
+{\normalfont\large\bfseries\color{bleupfe}}
+{\thesubsection}{1em}{}
+
+% =================== CODE LISTING ===================
+\lstset{
+	backgroundcolor=\color{codebg},
+	basicstyle=\ttfamily\small,
+	breaklines=true,
+	frame=single,
+	framesep=5pt,
+	keywordstyle=\color{bleupfe}\bfseries,
+	commentstyle=\color{vertpfe}\itshape,
+	stringstyle=\color{rougepfe},
+	numbers=left,
+	numberstyle=\tiny\color{grispfe},
+	showstringspaces=false,
+	captionpos=b
+}
+
+% =================== ESPACEMENT ===================
+\usepackage{titletoc}
+\titlecontents{chapter}
+	[0pt]
+	{\vspace{2pt\bfseries}}
+	{\thecontentslabel\quad}
+	{}
+	{\titlerule*[0.5pc]{.}\contentspage}
+\onehalfspacing
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{1.5em}
+
+\newcommand{\fait}{\textcolor{SuccessGreen}{\ding{52}~\textbf{FAIT}}}
+\newcommand{\encours}{\textcolor{orange}{\ding{228}~\textbf{EN COURS}}}
+\newcommand{\afaire}{\textcolor{AlertRed}{\ding{55}~\textbf{À FAIRE}}}
+\newcommand{\opera}{\textcolor{SuccessGreen}{\faCheckCircle~\textbf{OPÉRATIONNEL}}}
+
+\newcommand{\keyword}[1]{\textcolor{BMNBlue}{\textbf{#1}}}
+\newcommand{\techterm}[1]{\textit{#1}}
+\newcommand{\cmd}[1]{\texttt{\color{BMNBlue}#1}}
+
+% =================== DEBUT DU DOCUMENT ===================
+\begin{document}
+	
+	% =================== PAGE DE GARDE ===================
+	\begin{titlepage}
+		
+		\begin{center}
+			
+			%==================== EN-TÊTE ====================
+			\hspace{-2cm}
+			\begin{minipage}{0.11\textwidth}
+				
+				\includegraphics[width=2.8cm]{C:/Users/DELL 7470/Desktop/logo_bnm.png}
+			\end{minipage}
+			\hfill
+			\begin{minipage}{0.88\textwidth}
+				\centering
+				\textbf{\large RÉPUBLIQUE ISLAMIQUE DE LA MAURITANIE}\\[0.2cm]
+				\textbf{\normalsize MINISTÈRE DE L'ENSEIGNEMENT SUPÉRIEUR ET DE LA RECHERCHE SCIENTIFIQUE}\\[0.2cm]
+				\textbf{\normalsize UNIVERSITÉ DE NOUAKCHOTT}\\[0.2cm]
+				\textbf{\normalsize FACULTÉ DES SCIENCES ET TECHNIQUES}\\[0.2cm]
+				\textbf{\normalsize DÉPARTEMENT D'INFORMATIQUE}
+			\end{minipage}
+			\hfill
+			\hspace{-1cm}
+			\begin{minipage}{0.11\textwidth}
+				\includegraphics[width=2.8cm]{C:/Users/DELL 7470/Desktop/una.png}
+			\end{minipage}
+			\hspace{-1cm}
+			\vspace{0.8cm}
+			
+			%==================== LOGO FST ====================
+			
+			\includegraphics[width=10cm]{C:/Users/DELL 7470/Desktop/fst.png}
+			
+			\rule{\textwidth}{0.5pt}\\[0.5cm]
+			
+			\textbf{\Huge MÉMOIRE DE FIN D'ÉTUDES}\\[0.3cm]
+			
+			\textit{En vue de l'obtention de la Licence en
+				\textbf{Développement, Administration Intranet et Internet (DAII)}}\\[0.3cm]
+			
+			\textit{\large\textbf{Sujet :}}\\[0.2cm]
+			
+			\fcolorbox{vertpfe}{green!20}{
+				\begin{minipage}{1\textwidth}
+					\begin{center}
+						\vspace{0.3cm}
+						\textbf{\LARGE\color{black}Mise en place \\[-0.2cm]  d'un environnement virtuel de sécurité
+							basé\\[0.4cm] sur IDS/IPS avec Suricata et pfSense  }\\[10pt]
+						
+						           %     }
+					\vspace{0.1cm}
+				\end{center}
+			\end{minipage}
+		}
+		%	\includegraphics[width=4cm]{C:/Users/DELL 7470/Desktop/logo_bnm.png}
+		
+		\vspace{0.5cm}
+		\begin{minipage}{0.45\textwidth}
+			\begin{flushleft}
+				\textbf{Présenté par :}\\[0.3cm]
+				Mohamed Salem Abdel Wedoud
+			\end{flushleft}
+		\end{minipage}
+		\hfill
+		\begin{minipage}{0.45\textwidth}
+			\begin{flushright}
+				\textbf{Encadré par :}\\[0.3cm]
+				Prof. Ahmed Mohamed Lemine Mamoune\\
+				Expert Chef Service de Sécurité : \\ Mr. Moulaye Ahmed Dahane
+			\end{flushright}
+			
+		\end{minipage}
+		\\[0.7cm]
+
+	
+		
+		\textbf{Membres du Jury :}\\[0.2cm]
+		\begin{tabular}{ll}
+			\textit{Membre :} &  \hspace{4cm}\textbf{Dr.} El Veth Sidi \\[0.2cm]
+		\textit{Membre :} &  \hspace{4cm}\textbf{Dr.} Cheikh Abdelkader Telmoud \\[0.2cm]
+		\textit{Membre :} &  \hspace{4cm}\textbf{Pr.} Beide Bouh Cheikhne \\[0.2cm]
+			\textit{Encadrant Pédagogique :} & \hspace{4cm}\textbf{Pr.} Ahmed Mohamed Lemine Mamoune 
+		\end{tabular}\\[1cm]
+		
+		\textbf{Année universitaire : 2025 -- 2026}\\[0.3cm]
+		\rule{\textwidth}{0.5pt}
+	\end{center}
+	
+\end{titlepage}
+%-------page vide------
+\newpage
+\thispagestyle{empty}
+\mbox{}
+\newpage
+% =================== DÉDICACES ===================
+\thispagestyle{empty}
+
+\chapter*{Dédicaces}
+\addcontentsline{toc}{chapter}{Dédicaces}
+\vspace{1.5cm}
+\begin{center}
+	\textit{Je dédie ce modeste travail :}\\[0.5cm]
+	
+	\textit{À mes chers parents,}\\
+	\textit{Source intarissable d'amour, de tendresse et de sacrifices,}\\
+	\textit{Pour leurs prières quotidiennes, leur patience inépuisable}\\
+	\textit{et leur soutien indéfectible tout au long de mon parcours.}\\
+	\textit{Aucun mot ne saurait exprimer ma profonde reconnaissance.}\\[0.5cm]
+	
+	\textit{À mes frères et sœurs,}\\
+	\textit{Pour leur affection sincère, leurs encouragements constants}\\
+	\textit{et leur présence chaleureuse à chaque étape de ma vie.}\\[0.5cm]
+	
+	\textit{À toute ma famille,}\\
+	\textit{Pour son amour et son soutien moral inconditionnel.}\\[0.5cm]
+	
+	\textit{À mes professeurs,}\\
+	\textit{Qui ont su me transmettre, avec rigueur et passion,}\\
+	\textit{le savoir et les valeurs nécessaires à ma formation.}\\[0.5cm]
+	
+	\textit{À mes amis et camarades,}\\
+	\textit{Avec qui j'ai partagé d'innombrables moments d'études,}\\
+	\textit{de doutes et de réussites.}\\[0.5cm]
+	
+	\textit{À tous ceux qui, de près ou de loin, ont contribué}\\
+	\textit{à la réalisation de ce travail.}\\[0.5cm]
+	
+	\textit{Je vous dédie ce modeste travail.}\\[0.5cm]
+	\vspace{2cm}
+	\begin{flushright}
+		\textbf{Mohamed Salem Abdel Wedoud}
+	\end{flushright}
+	
+\end{center}
+
+% =================== REMERCIEMENTS ===================
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+\vspace{1.5cm}
+Au terme de ce travail, je tiens à exprimer ma profonde gratitude à toutes les personnes qui ont contribué, de près ou de loin, à la réussite de ce projet de fin d'études.
+
+Je tiens tout d’abord à exprimer ma profonde gratitude à mes parents pour leur soutien inconditionnel, leurs encouragements constants et les sacrifices qu’ils ont consentis tout au long de mon parcours académique. Leur confiance, leur patience et leurs conseils ont été une source de motivation essentielle pour mener à bien ce travail.
+Je tiens à exprimer ma sincère reconnaissance à mon encadrant pédagogique, \textbf{Prof. Ahmed Mohamed Lemine Mamoune}, enseignant à la Faculté des Sciences et Techniques de l'Université de Nouakchott, pour son suivi rigoureux, ses conseils précieux, sa disponibilité et la qualité de son encadrement tout au long de la réalisation de ce projet.
+
+Mes remerciements les plus chaleureux vont également à mon encadrant professionnel à la \textbf{Banque Nationale Mauritanienne }, \textbf{Expert et Chef Service de Sécurité : Mr. Moulaye Ahmed Dahane }, pour la confiance qu'il m'a accordée, son accompagnement quotidien, son expertise dans le domaine de la cybersécurité bancaire et ses retours constructifs qui ont considérablement enrichi la qualité de ce travail.
+
+Je remercie également l'ensemble du \textbf{personnel de la Direction des Systèmes d'Information (DSI)} de la BNM, notamment l'équipe sécurité et l'équipe réseaux, pour leur accueil chaleureux, leur disponibilité et le partage de leur expérience professionnelle durant toute la période de mon stage.
+
+Je tiens à exprimer ma profonde gratitude à \textbf{Dr. El Benany Med Mahmoud  }, coordinateur de la filière DAII, pour son rôle déterminant dans l'organisation et le suivi de notre formation.
+
+Je remercie vivement les \textbf{membres du jury} qui ont accepté d'évaluer ce travail, ainsi que l'ensemble du \textbf{corps enseignant et administratif} de la Faculté des Sciences et Techniques pour la qualité de la formation dispensée tout au long de mon cursus.
+
+Une pensée toute particulière est adressée à mes \textbf{chers parents}, dont l'amour, les prières et le soutien moral ont été le socle de ma motivation et de ma persévérance.
+
+Enfin, je remercie chaleureusement ma \textbf{famille}, mes \textbf{amis} et tous mes \textbf{collègues étudiants} pour leurs encouragements et leur présence à mes côtés.
+
+\textit{Que toutes et tous trouvent ici l'expression de ma sincère reconnaissance.}
+
+% =================== RESUME ===================
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+Le présent rapport a été élaboré dans le cadre d'un projet de fin d'études
+réalisé au sein de la \textbf{Banque Nationale de Mauritanie }, en vue
+de l'obtention de la Licence Professionnelle en \textbf{Développement,
+	Administration Intranet et Internet } à la Faculté des Sciences et
+Techniques de l'Université de Nouakchott.
+
+Face à la recrudescence des cyberattaques visant les institutions
+financières, la mise en place de mécanismes de surveillance réseau est
+devenue une exigence stratégique. Ce projet répond à la problématique
+suivante : \textbf{comment concevoir et tester une infrastructure de
+	sécurité réseau capable de détecter et de bloquer les intrusions visant
+	un système d'information bancaire, sans mobiliser un équipement matériel
+	coûteux ?}
+
+Pour répondre à cette problématique, la solution proposée repose sur une
+infrastructure de sécurité basée sur les technologies \textbf{IDS/IPS}
+(\textit{Intrusion Detection System / Intrusion Prevention System}), mise
+en œuvre à l'aide de \textbf{Suricata}, moteur open source intégré au
+pare-feu \textbf{pfSense}. L'objectif principal est de protéger le système
+d'information bancaire contre les intrusions, les attaques par force brute,
+les scans de ports et les tentatives d'exploitation de vulnérabilités.
+
+L'ensemble du projet a été conçu dans un \textbf{environnement entièrement
+	virtualisé} sous \textbf{Oracle VirtualBox}. Ce choix de la virtualisation
+a été retenu pour trois raisons principales : il permet de \textbf{simuler
+	fidèlement une architecture réseau bancaire réelle} (pare-feu, contrôleur
+de domaine Active Directory, serveur FTP, postes clients Windows et Linux,
+et tunnel OpenVPN sécurisé), tout en assurant une \textbf{réduction
+	significative des coûts matériels} ; il offre en outre un
+\textbf{environnement de test isolé et reproductible}, dans lequel les
+attaques peuvent être menées sans risque pour un système en production.
+
+Les tests d'intrusion, menés depuis une machine \textbf{Kali Linux}, ont
+validé l'efficacité du système : l'ensemble des scans Nmap (SYN, XMAS, FIN,
+NULL), les attaques par force brute Hydra sur le service FTP, ainsi que les
+tentatives d'exploitation ont été détectés et classifiés en temps réel par
+Suricata, s'appuyant sur plus de milliers de signatures Emerging Threats. Les
+résultats obtenus confirment qu'une solution de sécurité performante et
+économique peut être déployée et éprouvée dans un cadre virtualisé avant
+tout passage en production.
+
+
+% =================== ABSTRACT ===================
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+This report was prepared as part of a final-year project carried out at the
+\textbf{National Bank of Mauritania }, in fulfillment of the
+requirements for the Professional Bachelor's Degree in \textbf{Development,
+	Intranet and Internet Administration } at the Faculty of Sciences and
+Techniques of the University of Nouakchott.
+
+In a context where financial institutions face an unprecedented surge in
+cyberattacks, the implementation of effective network monitoring mechanisms
+has become a strategic necessity. This project addresses the following
+research question: \textbf{how can a network security infrastructure be
+	designed and tested to detect and block intrusions targeting a banking
+	information system, without requiring costly physical hardware?}
+
+To address this question, the proposed solution relies on a security
+infrastructure based on \textbf{IDS/IPS} (\textit{Intrusion Detection
+	System / Intrusion Prevention System}) technologies, implemented using
+\textbf{Suricata}, an open-source engine integrated into the \textbf{pfSense}
+firewall. The main objective is to protect the banking information system
+against intrusions, brute-force attacks, port scans, and vulnerability
+exploitation attempts.
+
+The entire project was designed within a \textbf{fully virtualized
+	environment} using \textbf{Oracle VirtualBox}. This choice of virtualization
+was made for three main reasons: it allows for the \textbf{faithful
+	simulation of a real banking network architecture} (firewall, Active
+Directory domain controller, FTP server, Windows and Linux client
+workstations, and a secure OpenVPN tunnel), while ensuring a
+\textbf{significant reduction in hardware costs}; it also provides an
+\textbf{isolated and reproducible testing environment} in which attacks can
+be conducted without any risk to a production system. This approach thus
+makes it possible to simulate a real network architecture while overcoming
+the constraints associated with acquiring physical equipment.
+
+The penetration tests, conducted from a \textbf{Kali Linux} machine,
+validated the effectiveness of the system: all Nmap scans (SYN, XMAS, FIN,
+NULL), Hydra brute-force attacks on the FTP service, as well as exploitation
+attempts, were detected and classified in real time by Suricata, relying on
+more than 30,000 Emerging Threats signatures. The results obtained confirm
+that an effective and cost-efficient security solution can be deployed and
+tested within a virtualized environment prior to any production deployment.
+
+
+
+% =================== TABLE DES MATIERES ===================
+\tableofcontents
+\addcontentsline{toc}{chapter}{Table des matières}
+\newpage
+% =================== LISTE DES FIGURES ===================
+\listoffigures
+\addcontentsline{toc}{chapter}{Liste des figures}
+\newpage
+% =================== LISTE DES TABLEAUX ===================
+\listoftables
+\addcontentsline{toc}{chapter}{Liste des tableaux}
+\newpage
+
+% =================== LISTE DES ABREVIATIONS ===================
+\chapter*{Liste des abréviations}
+\addcontentsline{toc}{chapter}{Liste des abréviations}
+
+\begin{tabular}{ll}
+	\textbf{AD}       & Active Directory \\
+	\textbf{AD DS}    & Active Directory Domain Services \\
+	\textbf{AES}      & Advanced Encryption Standard \\
+	\textbf{BNM}      & Banque Nationale de Mauritanie \\
+	\textbf{CIA}      & Confidentiality, Integrity, Availability \\
+	\textbf{DAII}     & Développement, Administration Intranet et Internet \\
+	\textbf{DDoS}     & Distributed Denial of Service \\
+	\textbf{DHCP}     & Dynamic Host Configuration Protocol \\
+	\textbf{DNS}      & Domain Name System \\
+	\textbf{DSI}      & Direction des Systèmes d'Information \\
+	\textbf{ET}       & Emerging Threats \\
+	\textbf{EVE}      & Extensible Event Format \\
+	\textbf{FTP}      & File Transfer Protocol \\
+	\textbf{GID}      & Generator Identifier \\
+	\textbf{GPO}      & Group Policy Object \\
+	\textbf{GSO}      & Generic Segmentation Offload \\
+	\textbf{HTTPS}    & Hypertext Transfer Protocol Secure \\
+	\textbf{IDS}      & Intrusion Detection System \\
+	\textbf{IIS}      & Internet Information Services \\
+	\textbf{IP}       & Internet Protocol \\
+	\textbf{IPS}      & Intrusion Prevention System \\
+	\textbf{LAN}      & Local Area Network \\
+	\textbf{NAT}      & Network Address Translation \\
+	\textbf{NGFW}     & Next-Generation Firewall \\
+	\textbf{NSE}      & Nmap Scripting Engine \\
+	\textbf{NTP}      & Network Time Protocol \\
+	\textbf{PCI-DSS}  & Payment Card Industry Data Security Standard \\
+	\textbf{SID}      & Signature Identifier \\
+	\textbf{SIEM}     & Security Information and Event Management \\
+	\textbf{SOAR}     & Security Orchestration, Automation and Response \\
+	\textbf{SSH}      & Secure Shell \\
+	\textbf{SSL}      & Secure Sockets Layer \\
+	\textbf{TCP}      & Transmission Control Protocol \\
+	\textbf{TLS}      & Transport Layer Security \\
+	\textbf{UDP}      & User Datagram Protocol \\
+	\textbf{VPN}      & Virtual Private Network \\
+	\textbf{WAN}      & Wide Area Network \\
+	\textbf{XDR}      & Extended Detection and Response \\
+\end{tabular}
+
+% =================== INTRODUCTION GENERALE ===================
+\chapter*{Introduction Générale}
+\addcontentsline{toc}{chapter}{Introduction Générale}
+
+\vspace{1cm}
+\section*{Contexte}
+Dans un monde de plus en plus connecté, la cybersécurité est devenue un enjeu stratégique majeur pour les institutions financières. Les banques, en tant que dépositaires de données sensibles et de fonds de leurs clients, constituent des cibles privilégiées pour les cybercriminels. La \textbf{BNM}, comme l'ensemble du secteur financier mauritanien, doit faire face à des menaces croissantes : attaques par déni de service, intrusions sur les réseaux internes, tentatives de vol de données et accès non autorisés.
+
+\section*{Problématique}
+Face à l’augmentation des cybermenaces visant les institutions financières, comment une infrastructure bancaire simulée dans un environnement VirtualBox peut-elle être sécurisée à l’aide de Suricata et pfSense afin d’assurer une détection et une prévention efficaces des intrusions en temps réel, tout en garantissant la disponibilité des services et la limitation des faux positifs ?
+
+\section*{Objectifs du projet}
+Ce projet de fin d'études vise à :
+\begin{itemize}[leftmargin=1.5cm]
+	\item[\tiny\faCircle] Concevoir et déployer une architecture réseau sécurisée reproduisant l'environnement réel de la BNM.
+	\item[\tiny\faCircle] Déployer l’ensemble de l’infrastructure dans un environnement virtualisé à l’aide de VirtualBox afin de simuler une architecture bancaire réelle.
+	\item[\tiny\faCircle]Installer, configurer et intégrer un système \textbf{IDS/IPS} basé sur \textbf{Suricata} avec le pare-feu \textbf{pfSense} pour assurer la détection et la prévention des intrusions.
+	\item[\tiny\faCircle] Mettre en œuvre un tunnel VPN sécurisé avec \textbf{OpenVPN} pour l'accès distant.
+	\item[\tiny\faCircle] Effectuer des tests d’intrusion réalistes afin d’évaluer l’efficacité des mécanismes de sécurité .
+	\item[\tiny\faCircle] Analyser et interpréter les alertes générées afin de proposer des recommandations pour renforcer la sécurité du réseau bancaire.
+	\item[\tiny\faCircle]Contribuer à la réduction des risques d’attaques et renforcer la disponibilité, l’intégrité et la confidentialité des services et des données bancaires.
+\end{itemize}
+\vspace{0cm}
+\epigraph{\itshape ``La sécurité n'est pas un produit, c'est un processus.''}{--- Bruce Schneier}
+\newpage
+
+\section*{Structure du rapport}
+Ce rapport est organisé en six chapitres :
+\begin{itemize}[leftmargin=1.5cm]
+	\item \textbf{Chapitre 1} : Présentation de l'organisme d'accueil (Banque Nationale de Mauritanie ) et du cadre du stage.
+	\item \textbf{Chapitre 2} : Étude théorique des technologies IDS/IPS et de l'écosystème de sécurité réseau.
+	\item \textbf{Chapitre 3} : Conception et architecture du laboratoire réseau.
+	\item \textbf{Chapitre 4} : Mise en œuvre de l'infrastructure (pfSense, Active Directory, VPN).
+	\item \textbf{Chapitre 5} : Déploiement et configuration de Suricata IDS/IPS.
+	\item \textbf{Chapitre 6} : Tests d'intrusion, résultats et analyse des alertes.
+	\item \textbf{Chapitre 7} : Immersion en production — solution XDR ESET déployée à la BNM.
+\end{itemize}
+
+
+% ════════════════════════════════════════════════════════════
+%  CHAPITRE 1 : PRÉSENTATION DE LA BANQUE BMN
+% ════════════════════════════════════════════════════════════
+
+\chapter{Présentation de l'Organisme d'Accueil : Banque Nationale de Mauritanie }
+
+\section{Présentation générale}
+
+La \textbf{BNM} est un établissement financier mauritanien créée en 1989 lors d’une fusion entre deux des plus grandes Banques de l’époque (BIMA et SMB), la BNM dispose d’un capital entièrement privé qui se chiffre à 6 milliards d’ouguiya. Dès  1991, sa vision est celle d’une Banque Nationale, accessible à tous, impliquée dans le développement économique avec une forte présence dans les principales villes du pays. Depuis lors la BNM a mis en œuvre une stratégie de développement de son portefeuille auprès de la clientèle corporate pour s’étendre aux professionnels, aux particuliers, aux entreprises et à la diaspora. En quelques années, elle est devenue un acteur majeur du paysage bancaire mauritanien avec une activité centrée sur la proximité à la fois géographique et commerciale.
+En tant qu'institution financière, elle assure des services bancaires variés à ses clients : particuliers, entreprises et institutions publiques. La sécurité de son système d'information constitue un pilier fondamental de sa stratégie opérationnelle.
+\vspace{1cm}
+\begin{tcolorbox}[infobox={\faInfoCircle\quad Fiche d'identité de la BNM}]
+	\begin{tabular}{ll}
+		\textbf{Nom :}               & Banque Nationale de Mauritanie  \\
+		\textbf{Secteur :}           & Secteur bancaire et financier \\
+		\textbf{Pays :}              & Mauritanie \\
+		\textbf{Services :}          & Banque de détail, entreprises, financement \\
+		\textbf{Direction d'accueil :} & Direction des Systèmes d'Information (DSI) \\
+		\textbf{Durée du stage :}    & 1 mois \\
+	\end{tabular}
+\end{tcolorbox}
+\vspace{0.5cm}
+\newpage
+\section{Enjeux de la cybersécurité dans le secteur bancaire}
+
+Les établissements bancaires traitent quotidiennement des milliers de transactions financières et stockent des données personnelles et financières hautement sensibles. Cette réalité en fait des cibles de choix pour les cybercriminels, qui cherchent à :
+
+\begin{itemize}[leftmargin=1.5cm]
+	\item[\tiny\faCircle] \textbf{Voler des données} financières et personnelles des clients.
+	\item[\tiny\faCircle] \textbf{Perturber les services} via des attaques par déni de service (DoS/DDoS).
+	\item[\tiny\faCircle] \textbf{Pénétrer le réseau interne} pour effectuer des mouvements latéraux.
+	\item[\tiny\faCircle] \textbf{Usurper des identités} via du phishing ou de la force brute.
+\end{itemize}
+Face à ces menaces croissantes, les institutions bancaires doivent renforcer leurs mécanismes de surveillance, de détection et de réponse aux incidents de sécurité. Cela implique la mise en place de solutions de cybersécurité avancées, telles que les pare-feu, les systèmes de détection et de prévention d’intrusion (IDS/IPS), le chiffrement des données, ainsi que l’authentification multifactorielle. De plus, une surveillance continue du réseau et la sensibilisation des employés aux risques cybernétiques sont essentielles pour prévenir les attaques et garantir la confidentialité, l’intégrité et la disponibilité des données et des services bancaires.
+\section{Cadre du stage}
+
+Dans ce contexte, la BNM a sollicité la mise en place d'un \textbf{système de détection et de prévention des intrusions} (IDS/IPS) pour renforcer la surveillance de son réseau informatique. Ce projet s'inscrit dans la politique de sécurité globale de la banque, visant à assurer la \textbf{confidentialité}, l'\textbf{intégrité} et la \textbf{disponibilité} (trilogie CIA) de ses systèmes d'information.\\
+L’infrastructure a été déployée dans un environnement virtualisé permettant de simuler une architecture réseau bancaire réelle, tout en offrant un cadre sécurisé pour l’expérimentation et les tests d’intrusion.
+
+\section{Mission assignée}
+
+\begin{tcolorbox}[warnbox={\faClipboardList\quad Mission du stagiaire}]
+	Concevoir, déployer et valider une infrastructure de sécurité réseau intégrant un système IDS/IPS Suricata sur pfSense, dans un environnement virtualisé reproduisant l'architecture réelle de la BNM , puis réaliser des tests d'intrusion pour valider l'efficacité de la solution.
+\end{tcolorbox}
+% ════════════════════════════════════════════════════════════
+%  CHAPITRE 2 : ÉTUDE THÉORIQUE
+% ════════════════════════════════════════════════════════════
+\chapter{Étude Théorique : IDS/IPS et Sécurité Réseau}
+
+\section{Notions fondamentales de sécurité réseau}
+
+\subsection{Le modèle CIA}
+
+La sécurité des systèmes d'information repose sur trois piliers fondamentaux, communément désignés par l'acronyme \textbf{CIA} :
+
+	
+\begin{figure}[H]
+	\begin{center}	
+	\begin{tikzpicture}
+		\node[draw=blue!80, fill=blue!30, rounded corners=8pt,
+		minimum width=3.5cm, minimum height=2cm, align=center, font=\bfseries]
+		(C) at (0,1) {\textcolor{black}{\faLock}\\Confidentialité};
+		\node[draw=orange, fill=orange!15, rounded corners=8pt,
+		minimum width=3.5cm, minimum height=2cm, align=center, font=\bfseries]
+		(I) at (4.5,1)  {\textcolor{orange}{\faUserShield}\\Intégrité};
+		\node[draw=green, fill=green!10, rounded corners=8pt,
+		minimum width=3.5cm, minimum height=2cm, align=center, font=\bfseries]
+		(A) at (9,1) {\textcolor{green}{\faCheckCircle}\\Disponibilité};
+		\node[draw=gray!80, fill=gray!30, rounded corners=8pt,
+		minimum width=13cm, minimum height=3.5cm, align=center,
+		font=\large\bfseries\color{black}]
+		(CIA) at (4.5,-3.2) {Sécurité du Système d'Information};
+		\draw[->, thick, blue] (C.south) -- (CIA.north west);
+		\draw[->, thick, orange] (I.south) -- (CIA.north);
+		\draw[->, thick, green] (A.south) -- (CIA.north east);
+		\end{tikzpicture}
+		\caption{Le modèle CIA}
+		\label{fig:cia}
+	\end{center}
+\end{figure}
+
+\vspace{0.5cm}
+
+\subsection{Le pare-feu (Firewall)}
+
+Un \textbf{pare-feu} est un dispositif de sécurité réseau qui contrôle le trafic entrant et sortant selon des règles prédéfinies. Il constitue la première ligne de défense du réseau. \textbf{pfSense}, utilisé dans ce projet, est un pare-feu open source basé sur FreeBSD, offrant des fonctionnalités avancées de routage, NAT, VPN et IDS/IPS.
+\newpage
+\section{Les systèmes IDS et IPS}
+
+\subsection{Définition et différences}
+
+\begin{table}[H]
+	\centering
+	\caption{Comparaison IDS et IPS}
+	\begin{tabularx}{\textwidth}{>{\bfseries}p{4cm} X X}
+		\toprule
+		\rowcolor{blue!50!black}
+		\textcolor{white}{\textbf{Critère}} &
+		\textcolor{white}{\textbf{IDS — Intrusion Detection System}} &
+		\textcolor{white}{\textbf{IPS — Intrusion Prevention System}} \\
+		\midrule
+		\rowcolor{gray!20}
+		Rôle & Détecter et alerter & Détecter ET bloquer \\
+		Mode & Passif (hors bande) & Actif (en ligne) \\
+		\rowcolor{gray!20}
+		Action & Génère des alertes & Bloque le trafic malveillant \\
+		Impact réseau & Nul & Léger (latence minime) \\
+		\rowcolor{gray!20}
+		Risque faux positif & Alerte sans impact & Peut bloquer trafic légitime \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\subsection{Méthodes de détection}
+
+Les systèmes IDS/IPS utilisent principalement deux méthodes de détection :
+
+\begin{itemize}[leftmargin=1.5cm]
+	\item[\faFingerprint] \textbf{Détection par signatures (Signature-Based)} : compare le trafic réseau à une base de données de signatures d'attaques connues. Très efficace pour les attaques répertoriées, mais incapable de détecter les nouvelles menaces (\textit{zero-day}).
+	\item[\faChartLine] \textbf{Détection par anomalies (Anomaly-Based)} : établit un profil de comportement normal du réseau et alerte sur toute déviation significative. Peut détecter les nouvelles attaques mais génère plus de faux positifs.
+\end{itemize}
+
+\subsection{Suricata : présentation}
+
+\textbf{Suricata} est un moteur IDS/IPS open source développé par l'\textit{Open Information Security Foundation} (OISF). Il se distingue par :
+
+\begin{tcolorbox}[infobox={\faServer\quad Caractéristiques de Suricata}]
+	\begin{itemize}[leftmargin=1cm, noitemsep]
+		\item \textbf{Multi-threading} : exploite tous les cœurs CPU pour une analyse haute performance
+		\item \textbf{Analyse en profondeur} : inspection jusqu'à la couche applicative (HTTP, FTP, DNS, TLS...)
+		\item \textbf{Compatibilité Snort} : accepte les règles au format Snort
+		\item \textbf{Emerging Threats} : base de plus de 30 000 signatures actualisées
+		\item \textbf{EVE JSON} : journalisation structurée pour intégration SIEM
+		\item \textbf{Intégration pfSense} : disponible en tant que package natif
+	\end{itemize}
+\end{tcolorbox}
+\newpage
+\subsection{Les règles Suricata : format GID:SID}
+
+Chaque règle Suricata est identifiée par un couple unique \textbf{GID:SID} :
+
+\begin{table}[H]
+	\centering
+	\caption{Structure des identifiants de règles Suricata}
+	\begin{tabular}{>{\bfseries\color{blue}}p{2.5cm} p{4cm} p{7cm}}
+		\toprule
+		Identifiant & Signification & Description \\
+		\midrule
+		GID 1 & Generator ID 1 & Règles standard (signatures texte) \\
+		GID 2 & Generator ID 2 & Règles intégrées au moteur \\
+		GID 3 & Generator ID 3 & Règles de décodage de paquets \\
+		\midrule
+		SID & Signature ID & Numéro unique identifiant l'attaque \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\textbf{Exemple :} \cmd{1:2024364} correspond à la signature \textit{``ET SCAN Possible Nmap User-Agent Observed''}.
+
+\section{OpenVPN et sécurité des accès distants}
+
+\textbf{OpenVPN} est une solution VPN open source utilisant le protocole SSL/TLS. Dans le contexte bancaire, il permet aux employés distants d'accéder de manière sécurisée aux ressources internes via un tunnel chiffré, protégé par :
+
+\begin{itemize}[leftmargin=1.5cm]
+	\item \textbf{Chiffrement AES-256-GCM} : standard militaire de chiffrement symétrique
+	\item \textbf{Intégrité SHA256} : garantit l'intégrité des données transmises
+	\item \textbf{Double authentification} : certificat X.509 + identifiants utilisateur
+	\item \textbf{Diffie-Hellman 2048 bits} : échange de clés sécurisé
+\end{itemize}
+
+\section{Active Directory et gestion des identités}
+
+\textbf{Active Directory (AD)} est le service d'annuaire de Microsoft permettant la gestion centralisée des utilisateurs, des ordinateurs et des politiques de sécurité. Dans un environnement bancaire, il est essentiel pour :
+\begin{itemize}[leftmargin=1.5cm]
+	\item Le contrôle des accès basé sur les rôles (RBAC)
+	\item L'authentification centralisée (Kerberos)
+	\item L'application des politiques de sécurité (GPO)
+\end{itemize}
+% ════════════════════════════════════════════════════════════
+%  CHAPITRE 3 : CONCEPTION ET ARCHITECTURE
+% ════════════════════════════════════════════════════════════
+\chapter{Conception et Architecture du Laboratoire}
+
+\section{Choix de l'environnement de virtualisation}
+
+Pour reproduire l'infrastructure réseau de la BNM sans risque pour la production, nous avons choisi un environnement entièrement virtualisé sous \textbf{Oracle VirtualBox 7.1.6}. Ce choix est justifié par :
+
+\begin{itemize}[leftmargin=1.5cm]
+	\item La gratuité et la maturité de la solution
+	\item La possibilité de créer des réseaux internes isolés (\textit{intnet})
+	\item La facilité de snapshots et de restauration
+	\item La compatibilité avec Windows Server, FreeBSD et Linux
+\end{itemize}
+
+\section{Architecture réseau générale}
+
+\subsection{Schéma de l'architecture}
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		node distance=1.5cm,
+		server/.style={draw=BMNBlue, fill=SuccessGreen!10, rounded corners=4pt,
+			minimum width=2.8cm, minimum height=1cm, align=center,
+			font=\small\bfseries},
+		switch/.style={draw=BMNBlue, fill=SuccessGreen!10, rounded corners=4pt,
+			minimum width=2.8cm, minimum height=1cm, align=center,
+			font=\small\bfseries},
+		firewall/.style={draw=AlertRed, fill=AlertRed!10, rounded corners=4pt,
+			minimum width=3.2cm, minimum height=1.2cm, align=center,
+			font=\small\bfseries},
+		client/.style={draw=SuccessGreen, fill=SuccessGreen!10, rounded corners=4pt,
+			minimum width=2.8cm, minimum height=1cm, align=center,
+			font=\small\bfseries},
+		attacker/.style={draw=AlertRed, fill=AlertRed!20, rounded corners=4pt,
+			minimum width=2.8cm, minimum height=1cm, align=center,
+			font=\small\bfseries\color{AlertRed}},
+		cloud/.style={draw=MidGray, fill=LightGray, ellipse,
+			minimum width=3.5cm, minimum height=1.5cm, align=center,
+			font=\small\bfseries\itshape},
+		arrow/.style={->, thick, >=Stealth}
+		]
+		% Internet
+		
+		\node[cloud] (internet) at (0, 0.18) 
+		{\faCloud\\[-0.2cm]Internet\\[-0.4cm]{\tiny(NAT Network)\vspace{-0.4cm}}};
+		
+		% pfSense
+		\node[firewall] (pfsense) at (0, -3)
+		{\color{AlertRed}\faShield*\\ pfSense\\{\tiny 192.168.100.1}};
+		
+		%switch
+		\node[switch] (switch) at (0, -5.9)
+		{ Switch Virtuel\\{\tiny Internal Network}};
+		% LAN réseau
+		\node[server] (srvad1) at (-5, -9)
+		{\faServer\\ SRV-AD1\\{\scriptsize(FTP,DNS)}\\{\tiny 192.168.100.3}};
+		\node[server] (srvad2) at (-1.5, -9)
+		{\faServer\\ SRV-AD2\\{\scriptsize(DHCP,DNS)}\\{\tiny 192.168.100.2}};
+		\node[client] (wclient) at (2, -9)
+		{\faWindows\\ W-CLIENT\\{\tiny DHCP}};
+		\node[client] (debian) at (5.5, -9)
+		{\faLinux\\ Debian\\{\tiny DHCP}};
+		
+		% Kali
+		\node[attacker] (kali) at (7, -1)
+		{\faSkull\\ Kali Linux\\{\tiny Attaquant}};
+		
+		% VPN
+		\node[client] (vpn) at (-7, -1)
+		{\faLock\\ OpenVPN\\{\tiny Accès distant securise }
+				 \\[-0.3cm]{\tiny administration}
+				  \\[-0.3cm]{\tiny simulation d'acces externe}};
+		% Connexions
+		\draw[arrow, BMNBlue] (internet) -- (pfsense)
+		node[midway, right, align=center, font=\scriptsize\bfseries,text=BMNBlue]
+		{\hspace{2cm}10.0.2.0/24};
+		\draw[arrow, BMNBlue] (pfsense) -- (switch)
+		node[midway, left, align=center, font=\scriptsize\bfseries,text=BMNBlue]
+		{Réseau LAN\\192.168.100.0/24};
+		\draw[arrow, BMNBlue] (switch) -- (srvad1);
+		\draw[arrow, BMNBlue] (switch) -- (srvad2);
+		\draw[arrow, BMNBlue] (switch) -- (wclient);
+		\draw[arrow, BMNBlue] (switch) -- (debian);
+		\draw[arrow, AlertRed, dashed] (kali) -- (internet) node[midway, right, font=\tiny] {Attaque};
+	\draw[arrow, SuccessGreen] (vpn) -- (pfsense)
+	node[midway, above, align=center,
+	font=\scriptsize\bfseries,text=SuccessGreen]
+	{Réseau VPN\\10.0.8.0/24\\UDP 1194};
+		
+		% Suricata label
+		\node[draw=orange, fill=orange!10, rounded corners=3pt,
+		font=\tiny\bfseries, align=center] at (2, -3)
+		{Suricata\\IDS/IPS};
+		%\draw[->, orange, thin] (1,-3) -- (0.5,-3);
+		
+	\end{tikzpicture}
+	\caption{Architecture réseau du laboratoire }
+	\label{fig:archi}
+\end{figure}
+
+\subsection{Plan d'adressage IP}
+
+\begin{table}[H]
+	\centering
+	\caption{Plan d'adressage du réseau de laboratoire}
+	\begin{tabularx}{\textwidth}{>{\bfseries}p{2.8cm} p{3.5cm} X p{3.5cm}}
+		\toprule
+		\rowcolor{BMNBlue}
+		\textcolor{white}{\textbf{Machine}} &
+		\textcolor{white}{\textbf{Rôle}} &
+		\textcolor{white}{\textbf{Adresse IP}} &
+		\textcolor{white}{\textbf{Système \hspace{2cm} d'exploitation}} \\
+		\midrule
+		pfSense & Firewall / Routeur / NAT / VPN / IDS-IPS &
+		LAN: 192.168.100.1\newline WAN: DHCP (NAT) &
+		FreeBSD (pfSense CE 2.8.1) \\
+		\rowcolor{LightGray}
+		SRV-AD1 & Contrôleur de domaine principal\newline DNS + FTP &
+		192.168.100.3 &
+		Windows Server 2019 \\
+		SRV-AD2 & Contrôleur de domaine secondaire\newline DHCP &
+		192.168.100.2 &
+		Windows Server 2019 \\
+		\rowcolor{LightGray}
+		W-CLIENT & Poste client, joint au domaine &
+		192.168.100.5 (DHCP) &
+		Windows 10 \\
+		Debian & Poste client, joint au domaine &
+		192.168.100.4 (DHCP) &
+		Debian 12 (Bookworm) \\
+		\rowcolor{LightGray}
+		Kali Linux & Machine d'attaque (tests) &
+		LAN ou NAT &
+		Kali Linux \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
+\section{Ressources allouées aux machines virtuelles}
+
+\begin{table}[H]
+	\centering
+	\caption{Dimensionnement des machines virtuelles}
+	\begin{tabular}{>{\bfseries}p{3cm} p{2cm} p{2cm} p{7cm}}
+		\toprule
+		\rowcolor{BMNBlue}
+		\textcolor{white}{\textbf{VM}} &
+		\textcolor{white}{\textbf{RAM}} &
+		\textcolor{white}{\textbf{Disque}} &
+		\textcolor{white}{\textbf{Cartes réseau}} \\
+		\midrule
+		pfSense    & 1 024 Mo & 8 Go  & NAT (WAN) + Réseau interne (LAN) \\
+		\rowcolor{LightGray}
+		SRV-AD1    & 3 Go     & 40 Go & Réseau interne (intnet) \\
+		SRV-AD2    & 3 Go     & 40 Go & Réseau interne (intnet) \\
+		\rowcolor{LightGray}
+		W-CLIENT   & 2 Go     & 40 Go & Réseau interne (intnet) \\
+		Debian & 4 Go     & 20 Go & Réseau interne (intnet) \\
+		\rowcolor{LightGray}
+		Kali Linux & 2 Go     & 20 Go & Interne ou NAT \\
+		\midrule
+		\multicolumn{2}{r}{\textbf{Total alloué :}} & \multicolumn{2}{l}{\textbf{$\approx$15 Go / 16 Go (hôte)}} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\section{Domaine Active Directory}
+
+Le domaine Active Directory déployé est \textbf{monlab.local}, représentant le domaine interne de la BNM. Il repose sur une architecture à deux contrôleurs pour la haute disponibilité et la redondance.
+
+% ════════════════════════════════════════════════════════════
+%  CHAPITRE 4 : MISE EN ŒUVRE DE L'INFRASTRUCTURE
+% ════════════════════════════════════════════════════════════
+\chapter{Mise en Œuvre de l'Infrastructure}
+
+\section{pfSense — Pare-feu et Routeur}
+
+\subsection{Installation et configuration}
+
+pfSense CE (Community Edition) a été installé sur VirtualBox avec deux interfaces réseau :
+
+\begin{itemize}[leftmargin=1.5cm]
+	\item \textbf{em0 (WAN)} : connectée en NAT VirtualBox pour l'accès Internet
+	\item \textbf{em1 (LAN)} : IP fixe \cmd{192.168.100.1/24}, réseau interne
+\end{itemize}
+
+\begin{tcolorbox}[infobox={\faNetworkWired\quad Configuration pfSense}]
+	\begin{lstlisting}[style=configstyle]
+Interface WAN (em0)   :   DHCP (via NAT VirtualBox - 10.0.2.4)
+Interface LAN (em1)   :   192.168.100.1/24
+DNS Resolver          :   Mode Forwarding
+Forwarders DNS        :   8.8.8.8, 1.1.1.1
+Default Gateway       :   WAN_DHCP (10.0.2.2 via em0)
+NAT                   :   Automatique (toutes machines LAN -> Internet)
+Interface web         :   https://192.168.100.1
+	\end{lstlisting}
+\end{tcolorbox}
+\hspace{-1cm}
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/conf_pfs.png}
+
+\subsection{Problème de routage résolu}
+\vspace{-0.3cm}
+\begin{tcolorbox}[alertbox={\faExclamationCircle\quad Problème critique : Boucle de routage}]
+	\textbf{Symptôme :} TTL Expired — les paquets bouclaient indéfiniment.\\
+	\textbf{Cause :} La gateway LAN (\textit{LANGW}) était définie comme route par défaut au lieu de la gateway WAN.\\
+	\textbf{Solution :} Suppression de LANGW comme route par défaut ; \texttt{Default gateway = WAN\_DHCP}.
+\end{tcolorbox}
+
+\section{Active Directory — Domaine monlab.local}
+
+\subsection{SRV-AD1 : Contrôleur de domaine principal}
+
+SRV-AD1 héberge les rôles essentiels du domaine :
+
+\begin{itemize}[leftmargin=1.5cm]
+	\item \textbf{AD DS} : création de la forêt Active Directory \texttt{monlab.local}
+	\item \textbf{DNS Server} : résolution de noms interne, forwarders vers pfSense et 8.8.8.8
+	\item \textbf{IIS FTP Server} : site FTP-MonLab sur le port 21, authentification AD
+\end{itemize}
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/ad1.png}
+
+\subsection{SRV-AD2 : Contrôleur de domaine secondaire}
+
+\begin{itemize}[leftmargin=1.5cm]
+	\item \textbf{AD DS (réplica)} : réplication automatique depuis SRV-AD1
+	\item \textbf{DHCP Server} : plage \texttt{192.168.100.3-50}, passerelle pfSense
+	\item Réservation DHCP pour SRV-AD1 : \texttt{192.168.100.3}
+\end{itemize}
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/ad2.png}
+\subsection{Comptes utilisateurs créés}
+
+\begin{table}[H]
+	\centering
+	\caption{Comptes utilisateurs Active Directory}
+	\begin{tabular}{>{\ttfamily}p{2.5cm} p{3.5cm} p{6cm}}
+		\toprule
+		\rowcolor{BMNBlue}
+		\textcolor{white}{\textbf{Utilisateur}} &
+		\textcolor{white}{\textbf{OU}} &
+		\textcolor{white}{\textbf{Accès}} \\
+		\midrule
+		mohamed  & MonLab-Users & AD + FTP + Windows + Linux \\
+		\rowcolor{LightGray}
+		%aicha    & MonLab-Users & AD + FTP + Windows \\
+		mariem   & MonLab-Users & AD + FTP + Windows \\
+		\rowcolor{LightGray}
+		youssef  & MonLab-Users & AD + FTP \\
+		vpnuser  & MonLab-Users & OpenVPN uniquement \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+%\subsection{Statut}
+%\ (les deux contrôleurs)
+
+\section{Postes clients}
+
+\subsection{W-CLIENT (Windows 10)}
+\begin{itemize}[leftmargin=1.5cm]
+	\item Joint au domaine \texttt{monlab.local}
+	\item IP attribuée par DHCP depuis SRV-AD2
+	\item Connexion testée avec les comptes \texttt{mohamed} et \texttt{mariem}
+	\item Accès FTP validé via l'Explorateur Windows
+\end{itemize}
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/wc.png}\\[1.5cm]
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/ftpE.png}
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/ftpT.png}\\
+
+\subsection{Debian (Debian 12 Bookworm)}
+
+La machine Debian a été jointe au domaine AD via la pile \textbf{realmd/sssd/Kerberos} et connexion au serveur FTP  :
+
+\begin{tcolorbox}[infobox={\faTerminal\quad Jonction Debian 12 au domaine AD}]
+	\begin{lstlisting}[style=bashstyle]
+		# Installation des paquets necessaires
+		
+		apt install realmd sssd adcli samba-common-bin krb5-user -y
+		
+		# Decouverte du domaine 
+		realm discover monlab.local */
+		
+		# Jonction au domaine (avec compte administrateur AD)
+		
+		realm join monlab.local -U Administrator
+
+	\end{lstlisting}
+\end{tcolorbox}
+\begin{tcolorbox}[alertbox={\faExclamationCircle\quad Problème : Erreur Kerberos Preauthentication}]
+	\textbf{Cause :} Décalage d'horloge de 7 heures entre Debian et SRV-AD1 (Kerberos tolère 5 minutes max).\\
+	\textbf{Solution :} Synchronisation NTP : sur \cmd{ntpdate 192.168.100.3}
+\end{tcolorbox}
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/ftpL.png}\\
+
+\section{VPN OpenVPN}
+\subsection{Définition}
+OpenVPN est un logiciel open source qui permettant de créer des réseau privés virtuels sécurisés. Il est reconnu pour sa fiabilité, sa flexibilité et son haut niveau de sécurité, ce qui en fait une solution VPN de référence dans le monde professionnel.
+\subsection{Principes de fonctionnement}
+OpenVPN s'appuie sur des standards cryptographiques éprouvées pour garantir la sécurité des communications :
+\begin{itemize}
+		\item Utilisation des protocoles \textbf{SSL/TLS} pour l'établissement du tunnel 
+		\item \textbf{Chiffrement} robuste des données (AES-256,...)
+		\item \textbf{Authentification forte} via certificats numériques X.509
+		\item Support des protocoles UDP et TCP
+\end{itemize}
+\subsection{Configuration du serveur}
+
+\begin{table}[H]
+	\centering
+	\caption{Paramètres de configuration OpenVPN}
+	\begin{tabular}{ll}
+		\toprule
+		\textbf{Paramètre} & \textbf{Valeur} \\
+		\midrule
+		Type                & Remote Access (SSL/TLS + User Authentication) \\
+		Interface           & WAN \\
+		Protocole           & UDP \\
+		Port                & 1194 \\
+		Réseau tunnel       & 10.0.8.0/24 \\
+		Réseau local        & 192.168.100.0/24 \\
+		Chiffrement         & AES-256-GCM \\
+		Digest              & SHA256 \\
+		Diffie-Hellman      & 2048 bits \\
+		Autorité de Certification & MonLab-CA \\
+		\bottomrule
+	\end{tabular}
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/vpnt.png}
+\end{table}
+
+\subsection{Tests de connexion}
+La connexion d'une machine Windows à distance avec le réseau local.\\[0.2cm]
+\includegraphics[width=17cm, height=11.5cm]{C:/Users/DELL 7470/Desktop/tvpnwc.png}
+\includegraphics[width=17cm, height=17cm]{C:/Users/DELL 7470/Desktop/svpn.png}
+
+\subsection{L'accès au partage par openVPN}
+Sur la même  machine windows on peut accéder au partage via le tunnel VPN.\\[0.5cm]
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/accesvpn.png}
+
+
+% ════════════════════════════════════════════════════════════
+%  CHAPITRE 5 : DÉPLOIEMENT DE SURICATA
+% ════════════════════════════════════════════════════════════
+\chapter{Déploiement et Configuration de Suricata IDS/IPS}
+
+\section{Installation de Suricata sur pfSense}
+
+Suricata est disponible nativement dans le gestionnaire de packages de pfSense. L'installation s'effectue via l'interface web d'administration :
+
+\begin{enumerate}[leftmargin=1.5cm]
+	\item Accéder à \textbf{System > Package Manager > Available Packages}
+	\item Rechercher \texttt{suricata} et cliquer sur \textbf{Install}
+	\item Attendre la fin de l'installation automatique
+\end{enumerate}
+
+\section{Configuration générale}
+
+\subsection{Paramètres principaux}
+
+\begin{tcolorbox}[infobox={\faCog\quad Configuration Suricata}]
+	\begin{tabular}{ll}
+		\textbf{Interface surveillée :} & LAN (em1) \\
+		\textbf{Mode de fonctionnement :} & IPS — Block Offenders (Legacy Mode) \\
+
+		\textbf{Hardware Offloading :}    & Désactivé (3 options) \\
+	\end{tabular}
+\end{tcolorbox}
+
+\begin{tcolorbox}[warnbox={\faExclamationTriangle\quad Important : Hardware Offloading}]
+	Le Hardware Offloading doit être \textbf{désactivé} (LRO, TSO, GSO) pour garantir le bon fonctionnement de Suricata. Sans cela, des paquets peuvent être mal reconstitués et échapper à l'analyse.
+\end{tcolorbox}
+\vspace{0cm}
+\hspace{-0.8cm}	-- LRO (Large Receive Offload) — regroupe plusieurs paquets entrants en un seul gros paquet avant de l'envoyer au CPU.\\
+	-- TSO (TCP Segmentation Offload) — découpe les gros segments TCP directement sur la carte réseau.\\
+	-- GSO (Generic Segmentation Offload) — version logicielle/générique de TS.
+\newpage
+\section{Règles Emerging Threats}
+
+\subsection{Téléchargement des règles}
+
+\begin{lstlisting}[style=bashstyle, caption={Mise à jour des règles Emerging Threats}]
+	# Dans pfSense : Services > Suricata > Updates
+	# Selectionner "Emerging Threats Open" (ETOpen)
+	# Cliquer "Update Rules"
+	# Resultat : +30 000 signatures telechargees
+\end{lstlisting}
+\includegraphics[width=17cm, height=17cm]{C:/Users/DELL 7470/Desktop/Sup.png}\newpage
+\subsection{Catégories de règles activées}
+
+\begin{longtable}{>{\bfseries\color{BMNBlue}}p{4cm} p{4cm} p{6cm}}
+	\caption{Catégories de règles Suricata activées}\label{tab:rules}\\
+	\toprule
+	\textbf{Catégorie} & \textbf{Description} & \textbf{Exemples de détection} \\
+	\midrule
+	\endfirsthead
+	\multicolumn{3}{c}{\textit{(suite du tableau \ref{tab:rules})}}\\
+	\toprule
+	\textbf{Catégorie} & \textbf{Description} & \textbf{Exemples de détection} \\
+	\midrule
+	\endhead
+	\bottomrule
+	\endfoot
+	emerging-scan & Détection de scans réseau & Nmap SYN scan, XMAS scan \\
+	\rowcolor{LightGray}
+	emerging-exploit & Exploits connus & EternalBlue, Heartbleed \\
+	emerging-malware & Logiciels malveillants & Trojans, ransomware \\
+	\rowcolor{LightGray}
+	emerging-dos & Déni de service & SYN flood, ping flood \\
+	emerging-ftp & Attaques FTP & Brute force, accès anonyme \\
+	\rowcolor{LightGray}
+	emerging-web\_server & Attaques web & XSS, injection SQL \\
+	emerging-policy & Violations de politique & Protocoles non autorisés \\
+	\rowcolor{LightGray}
+	emerging-trojan & Chevaux de Troie & Communications C\&C \\
+\end{longtable}
+
+\section{Modes de fonctionnement}
+
+\subsection{Mode IDS (Détection seule)}
+En mode IDS, Suricata analyse le trafic en miroir (\textit{tap mode}) et génère uniquement des alertes sans intervenir sur le flux réseau. Ce mode est recommandé en phase initiale pour calibrer les règles et éliminer les faux positifs.
+
+\subsection{Mode IPS (Prévention active)}
+En mode IPS (\textit{Block Offenders}, Legacy Mode), Suricata est positionné \textit{en ligne} entre le réseau et Internet. Tout paquet correspondant à une règle avec l'action \texttt{drop} ou \texttt{reject} est bloqué automatiquement.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		box/.style={draw=BMNBlue, fill=BMNLightBlue, rounded corners=4pt,
+			minimum width=2.5cm, minimum height=1cm, align=center, font=\small\bfseries},
+		arrow/.style={->, thick, >=Stealth, BMNBlue}
+		]
+		\node[box,  draw=gray, fill=gray!10] (trafic) at (0,0) {Trafic\\Réseau};
+		\node[box, draw=orange, fill=orange!10] (suricata) at (3.5,0) {Suricata\\(Analyse)};
+		\node[box, draw=SuccessGreen, fill=SuccessGreen!10] (ok) at (7,1.5) {Trafic\\Autorisé};
+		\node[box, draw=AlertRed, fill=AlertRed!10] (block) at (7,-1.5) {\color{AlertRed}Trafic\\Bloqué};
+		\node[box, draw=BMNBlue, fill=BMNBlue!10] (alert) at (7,0) {Alerte\\Générée};
+		
+		\draw[arrow] (trafic) -- (suricata);
+		\draw[arrow] (suricata) -- node[above, font=\tiny]{Normal} (ok);
+		\draw[arrow] (suricata) -- node[below, font=\tiny]{Attaque} (block);
+		\draw[arrow] (suricata) -- (alert);
+	\end{tikzpicture}
+	\caption{Flux de traitement du trafic par Suricata en mode IPS}
+\end{figure}
+
+\section{Statut Suricata}
+ — Interface LAN surveillée, règles ET chargées, mode IPS actif.\\[1cm]
+ \includegraphics[width=17cm, height=13cm]{C:/Users/DELL 7470/Desktop/ssur.png}
+ 
+% ════════════════════════════════════════════════════════════
+%  CHAPITRE 6 : TESTS D'INTRUSION ET RÉSULTATS
+% ════════════════════════════════════════════════════════════
+\chapter{Tests d'Intrusion et Analyse des Résultats}
+
+\section{Environnement de test}
+
+\begin{tcolorbox}[successbox={\faFlask\quad Cadre éthique et légal}]
+	\textbf{Important :} Toutes les attaques ont été réalisées dans un environnement virtualisé \textbf{entièrement isolé} sous Oracle VirtualBox. Aucun réseau réel n'a été ciblé. Cette approche garantit la sécurité et la conformité légale du projet.
+\end{tcolorbox}
+\vspace{1cm}
+\section{Outils d'attaque utilisés}
+\vspace{0.5cm}
+\begin{table}[H]
+	\centering
+	\caption{Outils de tests d'intrusion}
+	\begin{tabular}{>{\bfseries}p{3cm} p{6cm} p{4cm}}
+		\toprule
+		\rowcolor{BMNBlue}
+		\textcolor{white}{\textbf{Outil}} &
+		\textcolor{white}{\textbf{Description}} &
+		\textcolor{white}{\textbf{Version / Plateforme}} \\
+		\midrule
+		Nmap      & Scanner de ports et de vulnérabilités & 7.93 / Kali Linux \\
+		\rowcolor{LightGray}
+		Hydra     & Outil de brute force (FTP, SSH, HTTP) & 9.5 / Kali Linux \\
+		curl      & Client HTTP en ligne de commande & Kali Linux / Debian \\
+		\rowcolor{LightGray}
+		Wireshark & Analyseur de paquets réseau & Kali Linux \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+\newpage
+
+\section{Scénarios d'attaque et résultats}
+\subsection{Test sur LAN :}
+\subsubsection{Test 1 : Validation IDS (testmynids.org)}
+
+Après le blocage de l'alerte GPL ATTACK\_RESPONSE , l'attaque curl ne retourne rien et IDS l'affiche en rouge ce qui signifie le blocage de l'IPS.\\
+
+\begin{lstlisting}[style=bashstyle, caption={Test de détection IDS basique}]
+	
+	curl http://testmynids.org/uid/index.html
+	
+\end{lstlisting}
+
+\begin{tcolorbox}[alertbox={\faBell\quad Alerte Suricata générée}]
+	\textbf{Règle :} \cmd{GPL ATTACK\_RESPONSE id check returned root}\\
+	\textbf{GID:SID :} \cmd{1:2100498} \quad \textbf{Priorité :} 2\\
+	\textbf{Explication :} La réponse HTTP contient la chaîne caractéristique d'un retour de commande \texttt{id} exécutée en root, signature d'une compromission système.
+\end{tcolorbox}
+\hspace{-1cm}
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/curlAt.png}
+\vspace{2cm}
+\hspace{-0.5cm}
+\includegraphics[width=17cm, height=9cm]{C:/Users/DELL 7470/Desktop/curlAl.png}
+\newpage
+.
+\subsubsection{Test 2 : Scan SYN (Half-Open)}
+
+\begin{lstlisting}[style=bashstyle, caption={Scan SYN Nmap}]
+	nmap -sS 192.168.100.1
+\end{lstlisting}
+
+\begin{tcolorbox}[alertbox={\faBell\quad Alerte Suricata générée}]
+	\textbf{Règle :} \cmd{ET SCAN Possible Nmap User-Agent Observed}\\
+	\textbf{GID:SID :} \cmd{1:2024364} \quad \textbf{Priorité :} \textbf{1 (CRITIQUE)}\\
+	\textbf{Explication :} L'en-tête HTTP User-Agent contient la signature de Nmap, révélant une reconnaissance active.
+\end{tcolorbox}
+\hspace{-0.8cm}
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/nmapsSAtD.png}\\
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/nmapsSAlD.png}
+\newpage
+\subsubsection{Test 3 : Scan Agressif (-A -T4)}
+
+\begin{lstlisting}[style=bashstyle, caption={Scan agressif Nmap}]
+	nmap -A -T4 192.168.100.1
+\end{lstlisting}
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/nmapAtDeb.png}\\
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/nmapAlDeb.png}
+
+Résultat : \textbf{multiples alertes} de catégories \texttt{ET SCAN} et \texttt{ET WEB} générées simultanément, priorité 1.\\
+\textcolor{red}{\textbf{Après le blocage des alertes :}}\\[0.3cm]
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/nmapAtDebB.png}
+\vspace{0cm}
+\includegraphics[width=17cm, height=10cm]{C:/Users/DELL 7470/Desktop/nmapAlDebB.png}
+\subsubsection{Test 4 : Scan de vulnérabilités (NSE)}
+
+\begin{lstlisting}[style=bashstyle, caption={Scan de vulnérabilités Nmap}]
+	nmap --script vuln 192.168.100.1
+\end{lstlisting}
+
+Résultat : Alertes \texttt{ET WEB} et \texttt{ET EXPLOIT} générées, priorités 1 et 2.
+
+\subsubsection{Tests 5, 6, 7 : Scans spéciaux (XMAS, FIN, NULL)}
+
+\begin{lstlisting}[style=bashstyle, caption={Scans atypiques}]
+	nmap -sX 192.168.100.1  # Scan XMAS (FIN+PSH+URG)
+	nmap -sF 192.168.100.1  # Scan FIN
+	nmap -sN 192.168.100.1  # Scan NULL (aucun flag TCP)
+\end{lstlisting}
+
+Ces scans tentent de contourner les pare-feux basiques en envoyant des paquets avec des combinaisons de flags TCP inhabituelles. Suricata les a tous détectés (priorité 2).
+
+\subsubsection{Test 8 : Brute Force FTP (Hydra)}
+
+\begin{lstlisting}[style=bashstyle, caption={Attaque brute force FTP}]
+	hydra -l mohamed -P /usr/share/wordlists/rockyou.txt \
+	ftp://192.168.100.3
+\end{lstlisting}
+
+\begin{tcolorbox}[alertbox={\faBell\quad Alerte Suricata générée}]
+	\textbf{Règle :} Catégorie \cmd{emerging-ftp}\\
+	\textbf{Priorité :} \textbf{1 (CRITIQUE)}\\
+	\textbf{Explication :} Les tentatives de connexion répétées et rapides sur le port 21 constituent une signature de force brute, détectée par le pattern de la règle FTP.
+\end{tcolorbox}
+\subsection{Test sur WAN :}
+\subsubsection{Test  : Scan SYN (Half-Open)}
+
+\begin{lstlisting}[style=bashstyle, caption={Scan SYN Nmap}]
+	nmap -sS 192.168.100.3
+\end{lstlisting}
+
+\begin{tcolorbox}[alertbox={\faBell\quad Alerte Suricata générée}]
+	\textbf{Règle :} \cmd{ET SCAN Possible Nmap User-Agent Observed}\\
+	\textbf{GID:SID :} \cmd{1:2024364} \quad \textbf{Priorité :} \textbf{1 (CRITIQUE)}\\
+	\textbf{Explication :} L'en-tête HTTP User-Agent contient la signature de Nmap, révélant une reconnaissance active.
+	Résultat : \textbf{multiples alertes} de catégories \texttt{ET SCAN} et \texttt{ET WEB} générées simultanément, priorité 1.\\
+	\textbf{Cette attaque a été menée sur une machine Kali Linux hors du réseau local ayant l'IP 10.0.2.5 .}\\
+\end{tcolorbox}
+\hspace{-0.8cm}
+\includegraphics[width=17cm, height=8cm]{C:/Users/DELL 7470/Desktop/nmapAtKal.png}\\
+\vspace{1cm}
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/nmapAlkal.png}
+
+\textcolor{red}{\textbf{Après le blocage des alertes :}}\\[0.5cm]
+\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/nmapAlkalB.png}
+\newpage
+
+\section{Tableau récapitulatif des tests}
+
+\begin{longtable}{p{3cm} p{4cm} p{3.5cm} p{2cm}}
+	\caption{Résultats complets des tests d'intrusion}\label{tab:tests}\\
+	\toprule
+	\rowcolor{BMNBlue}
+	\textcolor{white}{\textbf{Type d'attaque}} &
+	\textcolor{white}{\textbf{Alerte Suricata}} &
+	\textcolor{white}{\textbf{GID:SID}} &
+	\textcolor{white}{\textbf{Priorité}} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\rowcolor{BMNBlue}
+	\textcolor{white}{\textbf{Type d'attaque}} &
+	\textcolor{white}{\textbf{Alerte Suricata}} &
+	\textcolor{white}{\textbf{GID:SID}} &
+	\textcolor{white}{\textbf{Priorité}} \\
+	\midrule
+	\endhead
+	\bottomrule
+	\endfoot
+	Test IDS classique   & GPL ATTACK\_RESPONSE id check returned root & 1:2100498 & \textcolor{orange}{\textbf{2}} \\
+	\rowcolor{LightGray}
+	Scan SYN             & ET SCAN Possible Nmap User-Agent & 1:2024364 & \textcolor{AlertRed}{\textbf{1}} \\
+	Scan Agressif (-A)   & Multiples ET SCAN + ET WEB & Multiples & \textcolor{AlertRed}{\textbf{1}} \\
+	\rowcolor{LightGray}
+	Scan vulnérabilités  & ET WEB + ET EXPLOIT & Multiples & \textcolor{AlertRed}{\textbf{1-2}} \\
+	Scan XMAS            & Flags TCP anormaux & Multiples & \textcolor{orange}{\textbf{2}} \\
+	\rowcolor{LightGray}
+	Scan FIN             & Paquets FIN isolés & Multiples & \textcolor{orange}{\textbf{2}} \\
+	Scan NULL            & Paquets sans flags TCP & Multiples & \textcolor{orange}{\textbf{2}} \\
+	\rowcolor{LightGray}
+	Brute Force FTP & Tentatives multiples FTP & Multiples & \textcolor{AlertRed}{\textbf{1}} \\
+\end{longtable}
+
+\section{Système de priorités des alertes}
+
+\begin{table}[H]
+	\centering
+	\caption{Niveaux de priorité des alertes Suricata}
+	\begin{tabular}{c p{3cm} p{4cm} p{5cm}}
+		\toprule
+		\rowcolor{BMNBlue}
+		\textcolor{white}{\textbf{Priorité}} &
+		\textcolor{white}{\textbf{Niveau}} &
+		\textcolor{white}{\textbf{Signification}} &
+		\textcolor{white}{\textbf{Action recommandée}} \\
+		\midrule
+		\rowcolor{AlertRed!20}
+		\textbf{1} & \textcolor{AlertRed}{\textbf{CRITIQUE}} &
+		Attaque active détectée &
+		Action immédiate, blocage automatique (IPS) \\
+		\rowcolor{orange!15}
+		\textbf{2} & \textcolor{orange}{\textbf{HAUTE}} &
+		Trafic suspect &
+		Investigation requise, surveillance renforcée \\
+		\rowcolor{BMNBlue!15}
+		\textbf{3} & \textcolor{BMNBlue}{\textbf{MOYENNE}} &
+		Activité inhabituelle &
+		À surveiller, possible faux positif \\
+		\rowcolor{gray}
+		\textbf{4} & \textcolor{MidGray}{\textbf{BASSE}} &
+		Information &
+		Journalisation uniquement \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+\newpage
+\section{Analyse et interprétation}
+
+\subsection{Efficacité du système}
+
+Les tests d'intrusion ont démontré l'efficacité de Suricata. En mode IDS, il assure une détection fiable des activités malveillantes grâce à la génération d'alertes en temps réel. En mode IPS, il détecte les attaques puis bloque automatiquement les paquets malveillants, garantissant ainsi une protection active contre l'ensemble des vecteurs d'attaque testés :
+
+\begin{itemize}[leftmargin=1.5cm]
+	\item[\faCheckCircle] \textcolor{SuccessGreen}{\textbf{Scans de ports}} :détecté  (SYN, XMAS, FIN, NULL)
+	\item[\faCheckCircle] \textcolor{SuccessGreen}{\textbf{Brute force FTP}} : détecté en priorité 1
+	\item[\faCheckCircle] \textcolor{SuccessGreen}{\textbf{Exploitation}} : alertes ET EXPLOIT générées
+	\item[\faInfoCircle] \textcolor{orange}{\textbf{Faux positifs}} : apt update, Windows Update → priorité 3 (normal)
+\end{itemize}
+
+\subsection{Gestion des faux positifs}
+
+La distinction entre vrais positifs (attaques réelles) et faux positifs (trafic légitime) est une compétence essentielle pour l'administrateur sécurité. Les alertes de priorité 3 générées par cmd{apt update} ou Windows Update sont attendues et ne nécessitent aucune action.
+
+% ════════════════════════════════════════════════════════════
+%  CHAPITRE 6 : IMMERSION EN PRODUCTION - ESET XDR
+% ════════════════════════════════════════════════════════════
+\chapter{Immersion en Production : Compléments de sécurité XDR (ESET) }
+
+Au-delà de la conception du laboratoire virtualisé, le stage à la Banque Nationale de Mauritanie a offert l'opportunité d'une immersion directe dans l'environnement de production de la Direction des Systèmes d'Information. Cette expérience a permis de découvrir les solutions de sécurité réellement déployées au sein d'un établissement bancaire et de contribuer activement à leur exploitation. Le présent chapitre est consacré à la solution \textbf{XDR ESET}, l'une des pierres angulaires de la stratégie de sécurité des endpoints à la BNM.
+
+\section{Présentation générale de la solution ESET XDR}
+
+\textbf{XDR} (\textit{Extended Detection and Response}) désigne une nouvelle génération de solutions de cybersécurité qui étendent la portée des outils EDR (\textit{Endpoint Detection and Response}) traditionnels. Là où un antivirus classique se contente d'analyser les fichiers à partir d'une base de signatures connues, une solution XDR adopte une approche \textbf{comportementale et corrélée}, capable de détecter des menaces avancées en analysant le comportement des processus, du trafic réseau et des activités utilisateurs sur l'ensemble du parc informatique.
+
+\textbf{ESET} est un éditeur slovaque de solutions de cybersécurité, reconnu mondialement pour la qualité et la légèreté de ses produits. Sa plateforme XDR, déployée à la BNM, offre une visibilité centralisée sur l'ensemble des postes et serveurs de la banque via la console \textbf{ESET PROTECT}, et combine plusieurs couches de protection : antivirus, anti-ransomware, contrôle des périphériques, pare-feu local et détection comportementale avancée grâce au module \textbf{ESET Inspect}.
+
+\begin{tcolorbox}[infobox={\faShield*\quad Pourquoi le XDR dans le secteur bancaire ?}]
+	Dans un environnement bancaire, les menaces ne se limitent plus aux malwares classiques. Les attaques modernes utilisent souvent des techniques de \textit{living-off-the-land} (exploitation d'outils légitimes du système), des mouvements latéraux discrets ou des malwares sans fichier. Une solution XDR est essentielle pour détecter ces comportements anormaux et réagir rapidement avant qu'une compromission ne se propage.
+\end{tcolorbox}
+
+\section{Mécanismes de détection et de protection}
+
+L'étude approfondie de la console ESET PROTECT, réalisée lors d'échanges avec l'équipe ESET, a permis d'appréhender les principaux mécanismes mis en œuvre par la solution.
+
+\subsection{Détection des intrusions et des menaces}
+
+ESET XDR repose sur une approche multicouche combinant plusieurs technologies de détection. La \textbf{détection par signatures} identifie les malwares et virus connus à partir d'une base de données régulièrement mise à jour par le cloud ESET LiveGrid. L'\textbf{analyse heuristique} examine le code et le comportement des fichiers exécutables pour détecter les variantes inconnues de menaces. Enfin, l'\textbf{analyse comportementale}, assurée par le moteur \textit{ESET Inspect}, surveille en temps réel les actions des processus sur le poste (modifications du registre, accès aux fichiers sensibles, communications réseau suspectes) pour identifier des intrusions actives, y compris celles qui exploitent des vulnérabilités \textit{zero-day}.
+
+\subsection{Blocage automatique des menaces}
+
+Lorsqu'une menace est identifiée, ESET XDR applique automatiquement une politique de blocage adaptée à son niveau de criticité. Les fichiers malveillants sont \textbf{mis en quarantaine} dans un espace isolé du système, empêchant toute exécution ultérieure. Les processus suspects sont \textbf{terminés immédiatement} et les connexions réseau associées sont \textbf{coupées}. Cette réaction automatisée intervient en quelques secondes, sans nécessiter d'intervention humaine, ce qui est crucial pour limiter l'impact d'une attaque rapide telle qu'un ransomware.
+
+\subsection{Système d'alertes en temps réel}
+
+Chaque détection génère une \textbf{alerte} envoyée à la console centrale d'administration, où elle est classifiée selon son niveau de gravité (informatif, avertissement, critique). Les administrateurs reçoivent des notifications immédiates pour les incidents prioritaires, accompagnées de l'ensemble des informations contextuelles : nom du poste concerné, utilisateur connecté, type de menace, chemin du fichier incriminé, horodatage et action appliquée. Cette traçabilité fine permet à l'équipe sécurité de la BNM de mener des investigations approfondies et de constituer un historique exploitable à des fins forensiques.
+
+\subsection{Isolation des machines compromises}
+
+L'une des fonctionnalités les plus puissantes d'ESET XDR est la capacité à \textbf{isoler à distance} un poste suspect du reste du réseau. En cas de détection d'une compromission avérée, l'administrateur peut, en un seul clic depuis la console, couper toutes les communications réseau de la machine infectée, à l'exception du canal sécurisé reliant l'agent ESET à la console. Cette isolation \textbf{empêche la propagation latérale} de la menace vers d'autres postes ou serveurs critiques, tout en permettant aux analystes de poursuivre l'investigation à distance et de mener les actions de remédiation nécessaires.
+
+
+\section{Déploiement de l'agent ESET sur le parc bancaire}
+
+Dans le cadre de cette immersion, une mission concrète et significative a été confiée : le \textbf{déploiement de l'agent XDR ESET sur plus de quatre-vingts postes} de la banque. Cette intervention sur le terrain a permis de mettre en pratique les connaissances théoriques acquises et de se confronter à la réalité de l'exploitation d'un parc informatique bancaire.
+
+\subsection{Préparation et installation du package}
+
+Pour chaque poste, le déploiement débute par le lancement du \textbf{Package Installer} préparé depuis la console centrale ESET. Cet installateur regroupe les trois composants essentiels : l'\textit{ESET Management Agent}, qui assure la communication avec le serveur central, l'\textit{ESET Endpoint Security}, qui constitue le moteur de protection principal, et l'\textit{ESET Inspect Connector}, qui transmet les données comportementales nécessaires aux fonctionnalités XDR.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=14cm]{C:/Users/DELL 7470/Desktop/eset_installer.png}
+	\caption{Package Installer ESET : sélection des composants et rattachement à la licence BNM}
+	\label{fig:eset_installer}
+\end{figure}
+
+Le poste est automatiquement rattaché au serveur de gestion de la banque ainsi qu'à la licence d'entreprise (BNM-EBA-3). Une fois la procédure validée, l'installation se déroule de manière entièrement automatisée jusqu'à la confirmation de réussite.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=14cm]{C:/Users/DELL 7470/Desktop/eset_install_ok.png}
+	\caption{Confirmation de l'installation réussie des trois composants ESET}
+	\label{fig:eset_install_ok}
+\end{figure}
+
+Un redémarrage du poste est ensuite proposé afin de finaliser l'activation de l'ensemble des modules de protection.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=10cm]{C:/Users/DELL 7470/Desktop/eset_redemarrage.png}
+	\caption{Invite de redémarrage du poste après installation des composants}
+	\label{fig:eset_redemarrage}
+\end{figure}
+
+\subsection{Initialisation et activation de la protection}
+
+Au premier démarrage suivant l'installation, ESET Endpoint Security entre dans une phase d'\textbf{initialisation de la protection}, durant laquelle les modules sont mis à jour et la configuration appliquée. Cette étape est essentielle pour synchroniser l'agent avec les politiques de sécurité définies par l'équipe de la BNM.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=15cm]{C:/Users/DELL 7470/Desktop/eset_init.png}
+	\caption{Phase d'initialisation de la protection après installation}
+	\label{fig:eset_init}
+\end{figure}
+
+Une fois cette initialisation terminée, l'interface affiche le statut « \textbf{Vous êtes protégé} » accompagné de la date de dernière mise à jour des modules, indiquant que le poste est désormais pleinement opérationnel et supervisé depuis la console centrale.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=15cm]{C:/Users/DELL 7470/Desktop/eset_protege.png}
+	\caption{Poste protégé et modules à jour après initialisation}
+	\label{fig:eset_protege}
+\end{figure}
+
+\subsection{Analyse initiale et vérification du poste}
+
+Pour valider l'intégrité du poste fraîchement protégé, une \textbf{analyse complète de l'ordinateur} est lancée systématiquement après l'installation. Cette analyse parcourt l'ensemble des fichiers du système afin de détecter d'éventuelles menaces préexistantes que le poste aurait pu accumuler avant la mise en place de la protection.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=15cm]{C:/Users/DELL 7470/Desktop/eset_analyse.png}
+	\caption{Lancement de l'analyse initiale du poste}
+	\label{fig:eset_analyse}
+\end{figure}
+
+\subsection{Gestion des règles du pare-feu local}
+
+ESET Endpoint Security embarque un \textbf{pare-feu local} dont les règles définissent comment les connexions réseau entrantes et sortantes sont traitées. Ces règles sont évaluées de haut en bas, et la première règle correspondante détermine l'action appliquée (autoriser ou bloquer). Cette granularité fine permet de restreindre précisément les applications autorisées à communiquer sur le réseau bancaire.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=15cm, height=6.3cm]{C:/Users/DELL 7470/Desktop/eset_regles.png}
+	\caption{Console de gestion des règles du pare-feu local ESET}
+	\label{fig:eset_regles}
+\end{figure}
+
+\subsection{Dépannage de l'accès réseau}
+
+L'interface de \textbf{dépannage de l'accès réseau} d'ESET s'est révélée particulièrement utile lors des interventions sur le parc. Cet outil affiche en temps réel les applications dont les connexions ont été bloquées par le pare-feu local, avec leur niveau de réputation et le nombre de blocages effectués. Il permet, après vérification, de débloquer rapidement une application légitime (par exemple un client d'administration distante) qui aurait été restreinte à tort.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=14cm]{C:/Users/DELL 7470/Desktop/eset_depannage.png}
+	\caption{Interface de dépannage de l'accès réseau et déblocage d'applications}
+	\label{fig:eset_depannage}
+\end{figure}
+
+\subsection{Résolution de problèmes annexes}
+
+Au cours de ces interventions, plusieurs problèmes techniques annexes ont été identifiés et résolus sur certains postes, en particulier des dysfonctionnements liés à la \textbf{résolution DNS} et à la \textbf{connectivité réseau} qui empêchaient l'agent ESET de communiquer correctement avec la console centrale. Ces difficultés ont nécessité un travail de diagnostic méthodique (vérification de la configuration IP, tests de résolution de noms, contrôle des règles pare-feu locales) et ont contribué à renforcer les compétences pratiques en administration réseau et en support utilisateur en environnement professionnel.
+
+\section{Console ESET PROTECT : supervision centralisée du parc}
+
+La console web \textbf{ESET PROTECT} constitue le poste de commandement de la solution. Elle offre une vue unifiée sur l'ensemble des endpoints protégés, des incidents détectés et des vulnérabilités identifiées sur le parc bancaire. C'est depuis cette interface que les administrateurs sécurité de la BNM pilotent au quotidien la protection de l'infrastructure.
+
+\subsection{Tableau de bord et statistiques globales}
+
+Le tableau de bord principal d'ESET PROTECT centralise les indicateurs clés de la sécurité du parc. L'onglet \textit{ESET Inspect}, dédié aux détections comportementales avancées, présente une vue synthétique des menaces classées par niveau de gravité (informations, avertissement, critique), ainsi qu'une évolution temporelle des détections sur les sept derniers jours. Un classement des dix ordinateurs les plus exposés permet de prioriser rapidement les interventions, tandis qu'un diagramme circulaire illustre la répartition globale des postes selon la criticité des alertes.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=16cm]{C:/Users/DELL 7470/Desktop/eset_dashboard.png}
+	\caption{Tableau de bord ESET PROTECT : vue ESET Inspect et statistiques de détection}
+	\label{fig:eset_dashboard}
+\end{figure}
+
+Cette vue permet à l'équipe sécurité d'identifier instantanément les tendances anormales : un pic de détections critiques sur une période donnée, un poste particulièrement ciblé ou une dérive globale du niveau de menace sur le parc.
+
+\subsection{Vue détaillée d'un poste supervisé}
+
+Pour chaque ordinateur enrôlé dans la console, ESET PROTECT propose une fiche détaillée regroupant l'ensemble des informations techniques et sécuritaires. Cette vue affiche notamment le nom complet du poste (FQDN), son adresse IP, le groupe d'appartenance, les politiques de sécurité appliquées, l'état des modules ESET installés ainsi que les indicateurs de santé en temps réel : nombre d'alertes actives, d'incidents, d'indicateurs de compromission et de vulnérabilités identifiées.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=16cm]{C:/Users/DELL 7470/Desktop/eset_poste.png}
+	\caption{Fiche détaillée d'un poste supervisé depuis la console ESET PROTECT}
+	\label{fig:eset_poste}
+\end{figure}
+
+Cette granularité permet de mener des investigations ciblées, de vérifier qu'un poste est correctement protégé et à jour, et d'accéder rapidement aux journaux, aux tâches en cours d'exécution et aux applications installées sur la machine.
+
+\subsection{Notifications automatiques par courriel}
+
+ESET PROTECT intègre un système de \textbf{notifications automatiques} qui alerte les administrateurs par courriel lors d'événements importants. Ces notifications couvrent un large éventail de situations : connexion d'un nouveau poste au parc, détection d'une menace critique, déconnexion prolongée d'un agent, expiration d'une licence, etc. Cette automatisation permet aux équipes de réagir rapidement sans nécessiter une surveillance continue de la console.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=14cm]{C:/Users/DELL 7470/Desktop/eset_notification.png}
+	\caption{Notification automatique reçue lors du raccordement d'un nouveau poste au parc}
+	\label{fig:eset_notification}
+\end{figure}
+
+\section{Bilan de cette immersion}
+
+L'étude de la solution ESET XDR et le déploiement sur plus de quatre-vingts postes de la banque ont constitué une expérience particulièrement formatrice. Cette intervention a permis non seulement d'acquérir une maîtrise opérationnelle d'une solution de cybersécurité de référence dans le secteur bancaire, mais aussi de comprendre l'importance de la \textbf{défense en profondeur} : un pare-feu périmétrique tel que FortiGate, un système IDS/IPS comme Suricata, et une solution XDR sur les endpoints ne sont pas concurrents mais complémentaires, chacun couvrant une couche spécifique de la chaîne d'attaque. Cette vision multicouche, observée concrètement à la BNM, constitue l'un des enseignements majeurs retirés de ce stage.
+
+% ════════════════════════════════════════════════════════════
+%  CONCLUSION GÉNÉRALE
+% ════════════════════════════════════════════════════════════
+\chapter*{Conclusion Générale}
+\addcontentsline{toc}{chapter}{Conclusion Générale}
+
+\section*{Bilan du projet}
+
+Ce projet de fin d'études, réalisé au sein de la \textbf{BNM}, a permis de concevoir, de déployer et de valider une solution complète de sécurité réseau basée sur les technologies IDS/IPS, tout en bénéficiant d'une immersion professionnelle riche au sein de la Direction des Systèmes d'Information. L'ensemble des objectifs initiaux a été atteint et même dépassé, grâce à la double dimension du stage : un volet technique de laboratoire et un volet opérationnel en production.
+
+Sur le plan technique, une infrastructure réseau virtualisée complète a été déployée sous Oracle VirtualBox, reproduisant fidèlement l'architecture d'un environnement bancaire. Le pare-feu \textbf{pfSense} a été configuré de bout en bout, incluant le routage, la translation d'adresses (NAT), les règles de filtrage et la gestion des passerelles. Un domaine \textbf{Active Directory} \texttt{monlab.local} a été mis en place avec deux contrôleurs de domaine (SRV-AD1 et SRV-AD2) assurant la redondance, ainsi que les services DHCP, DNS et un serveur FTP. Les postes clients Windows 10 et Debian 12 ont été joints au domaine et testés avec succès. Un tunnel \textbf{OpenVPN} sécurisé, reposant sur le chiffrement AES-256-GCM, l'intégrité SHA256 et l'échange Diffie-Hellman 2048 bits, a été configuré pour garantir un accès distant fiable au réseau interne. Enfin, le moteur \textbf{Suricata} a été déployé en mode IDS/IPS avec plus de 30 000 signatures Emerging Threats, et des tests d'intrusion exhaustifs menés depuis Kali Linux (scans Nmap SYN, XMAS, FIN, NULL et agressifs, brute force Hydra sur FTP, tests de détection HTTP) ont validé l'efficacité de la solution, l'ensemble des attaques détectées ayant été bloquées en mode IPS.
+
+Au-delà du laboratoire virtualisé, le stage à la \textbf{Banque Nationale de Mauritanie} a constitué une véritable immersion dans l'environnement de production d'un établissement bancaire, permettant d'observer et de contribuer aux solutions de sécurité réellement déployées. Une étude du pare-feu \textbf{FortiGate} en production a été menée, à travers l'analyse de sa configuration, de ses règles de filtrage et de ses politiques de sécurité, ce qui a permis de comprendre concrètement le rôle d'un pare-feu de nouvelle génération (NGFW) dans la protection du périmètre d'un système d'information bancaire. La solution \textbf{XDR ESET} a également fait l'objet d'une étude détaillée, grâce à un contact direct et privilégié avec l'équipe ESET, qui a permis d'appréhender les mécanismes avancés de cette plateforme : détection comportementale des intrusions, identification et blocage des malwares et virus, génération d'alertes en temps réel et isolation automatique des machines compromises afin d'endiguer la propagation des menaces sur le réseau interne.
+\newpage
+Cette expérience s'est également traduite par une \textbf{intervention concrète sur le terrain}, à travers le déploiement de l'agent XDR ESET sur \textbf{plus de quatre-vingts postes} de la banque. Cette mission a inclus l'installation et la configuration de l'agent, la validation de son bon fonctionnement, ainsi que la résolution de problèmes annexes liés au DNS et à la connectivité réseau rencontrés sur certains postes. Cette intervention a permis d'acquérir une compréhension globale de l'architecture réseau bancaire et des mécanismes de sécurité multicouches déployés pour protéger les systèmes d'information critiques.
+
+Cette double expérience, alliant la conception d'un environnement IDS/IPS de bout en bout en laboratoire et une immersion opérationnelle aux côtés des équipes de sécurité de la BNM, a permis de relier de manière concrète les concepts théoriques aux pratiques réelles du secteur bancaire. Le stage s'est déroulé dans un cadre particulièrement favorable, marqué par des équipes organisées, collaboratives et disponibles, qui ont partagé sans réserve leur expertise et favorisé un apprentissage rapide et structuré. Cet environnement humain et professionnel a constitué un atout majeur pour la réussite de ce projet et pour la consolidation d'une vision globale de la cybersécurité bancaire.
+\vspace{1cm}
+\section*{Compétences acquises}
+
+Ce stage a été l'occasion d'acquérir des compétences techniques pointues en cybersécurité : administration de pare-feux de nouvelle génération (NGFW), gestion d'un annuaire Active Directory dans un contexte multiplateforme, configuration VPN, sécurisation des endpoints par \textbf{XDR(ESET)} et analyse des menaces réseau. La confrontation avec des problèmes réels (boucle de routage, synchronisation Kerberos, configuration pfSense) a renforcé les capacités de diagnostic et de résolution de problèmes.
+
+\section*{Perspectives}
+
+Ce projet constitue une base solide pour des développements futurs : intégration d'un SIEM pour la corrélation des alertes, déploiement de sondes IDS sur d'autres segments du réseau bancaire, automatisation de la réponse aux incidents (SOAR), et mise en conformité avec les standards de sécurité financière (PCI-DSS).
+
+\bigskip
+\begin{tcolorbox}[colback=white, colframe=BMNBlue, arc=6pt]
+	\centering
+	\vspace{1cm}
+	{\large\color{BMNBlue}\bfseries
+		``La cybersécurité est un marathon, pas un sprint.\\[0.3cm]
+		Détecter aujourd'hui pour protéger demain.''}
+		\vspace{1cm}
+\end{tcolorbox}
+
+% ────────────────────────────────────────────────────────────
+%  ANNEXES
+% ────────────────────────────────────────────────────────────
+\appendix
+\chapter{Checklist Complète du Projet}
+
+\begin{longtable}{p{10cm} p{3cm}}
+	\caption{État d'avancement du projet}\label{tab:checklist}\\
+	\toprule
+	\textbf{Élément} & \textbf{Statut} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\textbf{Élément} & \textbf{Statut} \\
+	\midrule
+	\endhead
+	\bottomrule
+	\endfoot
+	pfSense installé et configuré (Firewall + NAT + Routage) & \fait \\
+	Problème de routage résolu définitivement & \fait \\
+	AD Principal (SRV-AD1) + DNS + FTP & \fait \\
+	AD Secondaire (SRV-AD2) + DHCP & \fait \\
+	4 utilisateurs AD + 1 utilisateur VPN créés & \fait \\
+	Client Windows 10 joint au domaine & \fait \\
+	Debian 12 jointe au domaine AD & \fait \\
+	Serveur FTP testé (connexion + upload) & \fait \\
+	OpenVPN configuré et testé & \fait \\
+	Suricata IDS/IPS installé et actif & \fait \\
+	Règles Emerging Threats activées & \fait \\
+	Kali Linux installé (machine d'attaque) & \fait \\
+	Tests d'intrusion réalisés (nmap, hydra, curl) & \fait \\
+	Alertes Suricata vérifiées et validées & \fait \\
+	Blocage de toutes les attaques détectées par IPS & \fait \\
+	Rapport PFE & \fait \\
+\end{longtable}
+
+\chapter{Problèmes Rencontrés et Solutions}
+
+\begin{longtable}{p{4cm} p{5cm} p{5cm}}
+	\caption{Problèmes et solutions}\label{tab:problemes}\\
+	\toprule
+	\textbf{Problème} & \textbf{Cause} & \textbf{Solution} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\textbf{Problème} & \textbf{Cause} & \textbf{Solution} \\
+	\midrule
+	\endhead
+	\bottomrule
+	\endfoot
+	Boucle de routage (TTL expired) &
+	Gateway LAN définie comme route par défaut &
+	Suppression LANGW, Default GW = WAN\_DHCP \\
+	\rowcolor{LightGray}
+	Pas d'Internet sur les serveurs &
+	Forwarders DNS non configurés sur SRV-AD1 &
+	Ajout forwarders: 192.168.100.1, 8.8.8.8 \\
+	Jonction Debian → AD (Preauthentication failed) &
+	Décalage d'heure de 7h entre Debian et AD &
+	\cmd{ntpdate 192.168.100.3} \\
+	\rowcolor{LightGray}
+	Alertes Suricata vides dans l'interface &
+	Option Send Alerts to System Log non activée &
+	Activation + Restart Suricata \\
+	Kali écran noir au démarrage &
+	Driver graphique vmwgfx incompatible VirtualBox &
+	VBoxSVGA, 3D Acceleration OFF \\
+	\rowcolor{LightGray}
+	Kali même IP que pfSense &
+	NAT VirtualBox donne même IP à toutes les VMs &
+	Création du NAT Network pour éviter la confluence des adresses \\
+\end{longtable}
+
+\chapter{Technologies Utilisées}
+
+\begin{longtable}{p{3.5cm} p{4cm} p{6cm}}
+	\caption{Stack technologique du projet}\label{tab:techno}\\
+	\toprule
+	\textbf{Catégorie} & \textbf{Technologie} & \textbf{Version / Détail} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\textbf{Catégorie} & \textbf{Technologie} & \textbf{Version / Détail} \\
+	\midrule
+	\endhead
+	\bottomrule
+	\endfoot
+	Virtualisation        & Oracle VirtualBox        & 7.1.6 \\
+	\rowcolor{LightGray}
+	Firewall / Routeur    & pfSense CE   %\includegraphics[width=17cm]{C:/Users/DELL 7470/Desktop/logopf.png}            
+	 & 2.8.1-RELEASE (FreeBSD) \\
+	IDS/IPS               & Suricata                 & Intégré pfSense \\
+	\rowcolor{LightGray}
+	Règles de détection   & Emerging Threats Open    & +30 000 signatures \\
+	VPN                   & OpenVPN                  & 2.6.9 (intégré pfSense) \\
+	\rowcolor{LightGray}
+	Active Directory      & Windows Server 2019      & AD DS, DNS, DHCP, FTP \\
+	Serveur FTP           & IIS 10 FTP Server        & Port 21, auth. AD \\
+	\rowcolor{LightGray}
+	Client Windows        & Windows 10               & 64-bit, joint au domaine \\
+	Linux                 & Debian 12 (Bookworm)     & Joint au domaine AD \\
+	\rowcolor{LightGray}
+	Tests d'attaque       & Kali Linux               & Nmap 7.93, Hydra 9.5 \\
+	Auth. Linux/AD        & realmd + sssd + Kerberos & krb5-user, adcli \\
+	\rowcolor{LightGray}
+	Analyse paquets       & Wireshark                & Intégré Kali \\
+\end{longtable}
+
+% ────────────────────────────────────────────────────────────
+%  BIBLIOGRAPHIE / WEBOGRAPHIE
+% ────────────────────────────────────────────────────────────
+\clearpage
+%\chapter*{Bibliographie}
+%\addcontentsline{toc}{chapter}{Bibliographie }
+
+\begin{thebibliography}{99}
+	
+	\bibitem{suricata}
+	OISF — \textit{Suricata Documentation}.
+	\url{https://docs.suricata.io/}
+	
+	\bibitem{pfsense}
+	Netgate — \textit{pfSense CE Documentation}.
+	\url{https://docs.netgate.com/pfsense/en/latest/}
+	
+	\bibitem{et}
+	Proofpoint — \textit{Emerging Threats Open Rules}.
+	\url{https://rules.emergingthreats.net/}
+	
+	\bibitem{nmap}
+	Gordon Lyon — \textit{Nmap Network Scanning}.
+	\url{https://nmap.org/book/}
+	
+	\bibitem{openvpn}
+	OpenVPN Inc. — \textit{OpenVPN Documentation}.
+	\url{https://openvpn.net/community-resources/}
+	
+	\bibitem{ad}
+	Microsoft — \textit{Active Directory Domain Services Overview}.
+	\url{https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/}
+	
+	\bibitem{sec}
+	William Stallings — \textit{Network Security Essentials}, 6\textsuperscript{e} édition, Pearson, 2017.
+	
+	\bibitem{kerberos}
+	RFC 4120 — \textit{The Kerberos Network Authentication Service (V5)},
+	\url{https://tools.ietf.org/html/rfc4120}
+	
+\end{thebibliography}
+
+\chapter{Attestation et Profile}
+\vspace{0.4cm}
+\begin{itemize}
+	\item[\faCheckCircle]\textbf{Linkedin} \url{https://www.linkedin.com/in/mohamed-salem-abdel-wedoud-a7bb9736b/}
+	\item[\faCheckCircle]\textbf{Github}  \url{https://github.com/abdelwedoudmohamedsalem-glitch}
+\end{itemize}
+\includegraphics[width=17cm, height=20cm]{C:/Users/DELL 7470/Desktop/attestBNM.jpeg}
+
+
+% ────────────────────────────────────────────────────────────
+%  PAGE DE FIN
+% ────────────────────────────────────────────────────────────
+\clearpage
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+	\fill[BMNBlue] (current page.north west)
+	rectangle ([yshift=-3cm]current page.north east);
+	\fill[BMNBlue] ([yshift=-3cm]current page.north west)
+	rectangle ([yshift=-3.4cm]current page.north east);
+	\fill[BMNBlue] (current page.south west)
+	rectangle ([yshift=4cm]current page.south east);
+	\fill[BMNBlue] ([yshift=4cm]current page.south west)
+	rectangle ([yshift=4.4cm]current page.south east);
+\end{tikzpicture}
+
+\vspace*{3cm}
+\begin{center}
+	{\color{BMNBlue}\fontsize{20}{24}\bfseries Rapport de Projet de Fin d'Études}\\[10pt]
+	{\color{BMNBlue}\fontsize{18}{20} Université de Nouakchott Al Asriya — FST}
+\end{center}
+
+\vfill
+\begin{center}
+	\begin{tcolorbox}[
+		colback=white, colframe=BMNBlue,
+		boxrule=2pt, arc=8pt,
+		width=1\textwidth,
+		halign=center
+		]
+		\vspace{1cm}
+		\textbf{\LARGE\color{BMNBlue}Mise en œuvre \\[-0.1cm]  d'une Solution de Sécurité
+			Réseau  basé sur\\[0.3cm] IDS/IPS : }\\[10pt]
+		{\color{BMNBlue}\fontsize{14}{18}\bfseries\selectfont
+			--- Intégration de Suricata sur pfSense ---}\\[10pt]
+		\vspace{1cm}
+	\end{tcolorbox}
+\end{center}
+\vfill
+
+\begin{center}
+	
+	{\color{white}\LARGE\itshape
+		\faShield*\quad
+		\textbf{Protéger les systèmes d'information, c'est protéger les hommes.}
+		\quad\faShield*}
+		\vspace{-1cm}
+\end{center}
+\vspace{1cm}
+
+
+
+\end{document}

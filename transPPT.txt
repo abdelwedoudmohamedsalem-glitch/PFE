@@ -1,0 +1,128 @@
+
+------------------------------------------------------------------------------------------------------------------------
+Transcript de soutenance (10 minutes)
+Diapositive 1 – Introduction (30 secondes)
+
+Bonjour Mesdames et Messieurs les membres du jury.
+
+Je m'appelle Mohamed Salem Abdel Wedoud et j'ai effectué mon stage de fin d'études à la Banque Nationale de Mauritanie, au sein de la Direction des Systèmes d'Information.
+
+Mon projet porte sur la mise en place d'un environnement virtuel de sécurité basé sur Suricata et pfSense, afin de concevoir une infrastructure capable de détecter et de prévenir les cyberattaques.
+
+Au cours de cette présentation, je vais vous expliquer la démarche suivie, les solutions mises en œuvre ainsi que les résultats obtenus.
+-------------------------------------------------------------------------------------------------------
+Diapositives 2 à 4 – Contexte et objectifs (1 minute)
+
+Les banques manipulent quotidiennement des données financières très sensibles.
+
+Elles sont donc des cibles privilégiées pour différentes cyberattaques comme les scans de ports, les attaques par force brute ou encore les logiciels malveillants.
+
+La problématique de ce projet était donc de savoir comment sécuriser une infrastructure bancaire simulée à l'aide de solutions open source, sans utiliser de matériel coûteux.
+
+Pour répondre à cette problématique, plusieurs objectifs ont été définis :
+
+concevoir une architecture réseau sécurisée ;
+déployer cette architecture dans VirtualBox ;
+intégrer un système IDS/IPS avec Suricata et pfSense ;
+mettre en place un accès distant sécurisé avec OpenVPN ;
+réaliser des tests d'intrusion ;
+puis évaluer l'efficacité de la solution.
+--------------------------------------------------------------------------------
+Diapositives 5 à 8 – Étude théorique (1 minute 30)
+
+Avant de passer à la mise en œuvre, il était nécessaire de rappeler quelques notions importantes.
+
+Tout d'abord, la sécurité repose sur trois principes fondamentaux : la confidentialité, l'intégrité et la disponibilité.
+
+Ensuite, il faut distinguer un IDS d'un IPS.
+
+Un IDS surveille le trafic réseau et génère uniquement des alertes lorsqu'il détecte une attaque.
+
+En revanche, un IPS va plus loin puisqu'il bloque automatiquement le trafic malveillant.
+
+
+-------------------------------------------------------------------------------------------------------------------------------
+Diapositives 9 à 14 – Architecture et mise en œuvre (2 minutes)
+
+Cette diapositive présente l'architecture complète du laboratoire.
+
+L'ensemble de l'environnement a été virtualisé sous VirtualBox.
+
+Au cœur de cette architecture se trouve pfSense, qui joue le rôle de routeur, de pare-feu, de serveur VPN et héberge également Suricata.
+
+Dans le réseau local, nous avons installé deux contrôleurs de domaine Windows Server.
+
+Le premier assure les services Active Directory, DNS ainsi qu'un serveur FTP.
+
+Le second assure la redondance du domaine ainsi que le service DHCP.
+
+Deux postes clients, Windows et Debian, ont ensuite été intégrés au domaine afin de vérifier le fonctionnement de l'authentification centralisée.
+
+Enfin, nous avons configuré OpenVPN afin qu'un utilisateur distant puisse accéder au réseau interne à travers un tunnel sécurisé utilisant le chiffrement AES-256.
+----------------------------------------------------------------------------------------------------------------------
+Diapositives 15 à 18 – Déploiement de Suricata (1 minute 30)
+
+Nous avons installé Suricata sur pfSense et chargé les règles Emerging Threats.
+
+Avant cela, nous avons désactivé le Hardware Offloading afin que tous les paquets soient correctement analysés.
+
+J'ai ensuite testé les deux modes IPS.
+
+Le premier est Inline Mode.
+
+Dans ce mode, Suricata inspecte les paquets avant leur transmission et bloque immédiatement ceux qui correspondent à une règle DROP.
+
+Il utilise la technologie Netmap, très performante mais moins adaptée à notre environnement VirtualBox.
+
+Le second est Legacy Mode.
+
+Ici, Suricata détecte d'abord l'attaque puis pfSense bloque automatiquement l'adresse IP de l'attaquant grâce à Block Offenders.
+
+Après plusieurs tests, j'ai constaté que le Legacy Mode était plus stable dans notre environnement virtualisé. C'est donc ce mode que nous avons retenu pour les tests finaux.
+---------------------------------------------------------------------------------------------------------------------
+Diapositives 19 à 21 – Tests d'intrusion (1 minute)
+
+Afin de valider notre solution, nous avons réalisé plusieurs tests d'intrusion dans un environnement totalement isolé.
+
+Nous avons utilisé différents outils comme Nmap pour les scans de ports, Hydra pour les attaques par force brute, Curl pour les requêtes HTTP et Wireshark pour analyser le trafic.
+
+Tous ces tests ont permis de vérifier que Suricata détecte correctement les attaques.
+
+En mode IPS, les adresses IP malveillantes sont automatiquement bloquées, ce qui confirme l'efficacité du système de prévention.
+------------------------------------------------------------------------------------------------------------------------
+Diapositives 22 à 24 – Immersion en entreprise (1 minute)
+
+Durant mon stage à la Banque Nationale de Mauritanie, j'ai également participé au déploiement de la solution ESET XDR.
+
+Contrairement à un antivirus classique, cette solution assure une surveillance comportementale des postes de travail.
+
+Elle détecte les activités suspectes, bloque automatiquement les menaces et centralise toutes les alertes dans la console ESET Protect.
+
+J'ai participé au déploiement de cette solution sur plus de 80 postes de travail, ce qui m'a permis de découvrir les contraintes d'un environnement de production réel.
+----------------------------------------------------------------------------------------------------------------------------------
+Diapositives 25 à 27 – Conclusion (1 minute)
+
+Pour conclure, ce projet m'a permis de démontrer qu'il est possible de mettre en place une infrastructure de sécurité performante en utilisant uniquement des solutions open source.
+
+L'association de pfSense, Suricata, Active Directory et OpenVPN permet d'assurer une défense multicouche du système d'information.
+
+Ce projet m'a également permis de développer des compétences en administration réseau, en cybersécurité, en tests d'intrusion, en diagnostic et en résolution de problèmes rencontrés lors du déploiement.
+
+Dernière diapositive (15 secondes)
+
+Je vous remercie pour votre attention.
+
+Je suis maintenant à votre disposition pour répondre à vos questions.
+-----------------------------------------------------------------------------------------------------------------------------------------------
+Conseils pour tenir exactement 10 minutes
+Introduction : 30 s
+Contexte : 1 min
+Étude théorique : 1 min 30
+Architecture et déploiement : 2 min
+Suricata : 1 min 30
+Tests : 1 min
+ESET XDR : 1 min
+Conclusion : 1 min
+Questions : 15 s
+
+Ce script est calibré pour une soutenance d'environ 9 min 45 s à 10 min 15 s avec un débit de parole normal.
